@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body style="margin:0">
+<title>אוצר מילים למבחן באנגלית</title>
+<meta name="claude:search" content="Level 2 of an English test-prep app for 4th graders: harder listening, word bank, sorting, picture sentences, dialogues, monsters, reading, fill-in-the-gap and reading aloud. Words that need strengthening appear in about 40% of rounds, and a button practises them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Varela+Round&display=swap">
+<style>
+/* Layout: fixed one-screen app (no page scroll, bottom 5% left empty for the host badge).
+   Screens swap in place: details → menu of the 8 test parts → one question per screen → score + parent report */
+:root{
+  --bg:#EAF4EE; --card:#FFFFFF; --ink:#1B3227; --muted:#58715F; --line:#CDE1D4;
+  --leaf:#23905A; --leaf-soft:#D6EEDF; --sun:#FFC53A; --sun-soft:#FFF1C9;
+  --berry:#D9416B; --berry-soft:#FBE0E8; --scene:#F3F9F5; --sky:#2F6FD0; --sky-soft:#DCE8FA;
+  --miss:#C0661B; --miss-soft:#FBE6D3;
+  --display:"Fredoka","Varela Round",system-ui,sans-serif;
+  --body:"Varela Round","Fredoka",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1D17; --card:#172A22; --ink:#E6F2EA; --muted:#9BB6A6; --line:#2A4236;
+  --leaf:#4BC283; --leaf-soft:#1E3D2E; --sun:#FFD15C; --sun-soft:#3A3218;
+  --berry:#F0779A; --berry-soft:#43202C; --scene:#1C3229; --sky:#7FADF0; --sky-soft:#1C2E4A;
+  --miss:#F0A35E; --miss-soft:#3F2A18;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1D17; --card:#172A22; --ink:#E6F2EA; --muted:#9BB6A6; --line:#2A4236;
+  --leaf:#4BC283; --leaf-soft:#1E3D2E; --sun:#FFD15C; --sun-soft:#3A3218;
+  --berry:#F0779A; --berry-soft:#43202C; --scene:#1C3229; --sky:#7FADF0; --sky-soft:#1C2E4A;
+  --miss:#F0A35E; --miss-soft:#3F2A18;
+  color-scheme:dark}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;direction:rtl;overscroll-behavior:none}
+.wrap{height:100%;max-width:560px;margin:0 auto;padding-block:12px calc(5vh + 8px);padding-block-end:calc(5dvh + 8px);padding-inline:16px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+button,.btn{font-family:var(--display);cursor:pointer;border:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.top h1{font-size:1.2rem}
+.count{font-family:var(--display);color:var(--muted);font-variant-numeric:tabular-nums;font-size:.95rem}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;flex:none}
+.bar i{display:block;height:100%;width:0;background:var(--leaf);border-radius:99px;transition:width .4s}
+main{flex:1;min-height:0;display:flex}
+.copy{flex:none;text-align:center;color:var(--muted);font-size:.72rem;line-height:1;margin-top:-2px}
+.screen{flex:1;min-height:0;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;animation:in .25s ease-out}
+@keyframes in{from{opacity:.4;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.center{justify-content:center;align-items:center;text-align:center}
+.hint{color:var(--muted);text-align:center;margin:0;font-size:.92rem}
+.prompt{font-size:1.08rem;margin:0;text-align:center}
+
+/* the sentence being read */
+.story{position:absolute;top:6px;left:0;right:0;font-family:var(--display);color:var(--muted);text-align:center;margin:0;font-size:.85rem;direction:ltr}
+.sbox.exam{padding-top:24px}
+.pic{font-size:clamp(2rem,6vh,3rem);line-height:1;margin:0;letter-spacing:.08em}
+.sbox{position:relative;background:var(--scene);border-radius:20px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:clamp(110px,22vh,190px);flex:none}
+.sent{font-family:var(--display);font-weight:600;direction:ltr;text-align:center;margin:0;font-size:clamp(1.9rem,min(9.5vw,6.6vh),3.2rem);line-height:1.35;text-wrap:balance}
+.w{border-radius:.18em;padding:0 .06em;transition:background .15s,color .15s}
+.w.now{background:var(--sun);color:#1B3227}
+.w.live{color:var(--leaf)}
+.w.hit{color:var(--leaf);background:var(--leaf-soft)}
+.w.miss{color:var(--miss);background:var(--miss-soft);text-decoration:underline wavy;text-underline-offset:.18em}
+.he{margin:0;text-align:center;font-size:1.05rem;color:var(--sky)}
+.tools{display:flex;gap:8px;justify-content:center;flex:none}
+.tool{background:var(--card);color:var(--sky);border:2px solid var(--sky);border-radius:99px;padding:6px 14px;font-size:1rem;display:flex;align-items:center;gap:6px}
+.tool:disabled{opacity:.35;cursor:default}
+.tool{white-space:nowrap}
+.speed{display:flex;align-items:center;justify-content:center;gap:8px;flex:none}
+.speed button{width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--sky);border:2px solid var(--sky);font-size:1.15rem;padding:0;display:grid;place-items:center}
+.speed button:disabled{opacity:.3;cursor:default}
+.speed span{font-family:var(--display);color:var(--sky);font-size:.95rem;min-width:7.5em;text-align:center}
+
+/* listening ring */
+.mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.ring{width:clamp(84px,14vh,118px);height:clamp(84px,14vh,118px);position:relative;flex:none;display:grid;place-items:center}
+.ring svg.track{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:var(--line);stroke-width:7}
+.ring .fg{fill:none;stroke:var(--berry);stroke-width:7;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:0}
+.ring.live .fg{stroke-dasharray:60 229;animation:spin 1.2s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring.he .fg,.ring.he.live .fg{stroke:var(--sky)}
+.ring.he .core{background:var(--sky-soft);color:var(--sky);box-shadow:0 4px 0 color-mix(in srgb,var(--sky) 45%,transparent)}
+.ring.he.live .core{background:var(--sky);color:#fff}
+.msg small{font-family:var(--body);font-size:.82rem;opacity:.85}
+.ring .core{width:72%;height:72%;border-radius:50%;background:var(--berry-soft);color:var(--berry);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring.live .core{background:var(--berry);color:#fff}
+.ring{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ring:not(.live) .core{box-shadow:0 4px 0 color-mix(in srgb,var(--berry) 45%,transparent)}
+.ring:active .core{transform:translateY(2px)}
+.ring .tap{font-family:var(--display);font-size:.8rem;line-height:1;margin-top:2px}
+.ring .core svg{width:40%;height:40%}
+.ring .sec{font-family:var(--display);font-weight:700;font-size:1.15rem;line-height:1;font-variant-numeric:tabular-nums}
+/* after a try: small record button beside the result, so everything stays on one screen */
+.mid.compact{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;justify-content:stretch}
+.mid.compact #pr,.mid.compact #dots{display:none}
+.mid.compact .result{min-width:0}
+.mid.compact .line{max-width:none}
+.mid.compact .ring{grid-row:1;width:clamp(60px,9.5vh,78px);height:clamp(60px,9.5vh,78px)}
+.mid.compact .ring .tap{display:none}
+.mid{overflow-y:auto;justify-content:safe center}
+.tries{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.88rem}
+.dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--muted)}
+.dot.used{background:var(--muted)}
+.dot.win{background:var(--leaf);border-color:var(--leaf)}
+.result{width:100%;display:flex;flex-direction:column;gap:6px;align-items:center}
+.line{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px}
+.meter{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.pct{font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.msg{font-family:var(--display);font-size:1.05rem;padding:8px 14px;border-radius:14px;margin:0}
+.msg.good{background:var(--leaf-soft);color:var(--leaf)}
+.msg.warm{background:var(--sun-soft);color:var(--ink)}
+.msg.sorry{background:var(--sky-soft);color:var(--ink)}
+.foot{display:flex;gap:10px;justify-content:space-between;align-items:center;flex:none}
+
+/* buttons, fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--leaf);color:#fff;font-size:1.1rem;font-weight:600;padding:12px 22px;border-radius:14px;box-shadow:0 4px 0 color-mix(in srgb,var(--leaf) 60%,#000)}
+.btn.ghost{background:transparent;color:var(--leaf);box-shadow:none;border:2px solid var(--leaf)}
+.btn.blue{background:var(--sky);box-shadow:0 4px 0 color-mix(in srgb,var(--sky) 60%,#000)}
+.btn.wa{background:#1FA855;box-shadow:0 4px 0 #157A3D}
+.btn.big{font-size:1.25rem;padding:14px 30px}
+.btn.sm{font-size:1rem;padding:9px 14px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.mode{border-radius:18px;padding:14px 8px;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:1.15rem;font-weight:600;border:0}
+.mode small{font-family:var(--body);font-weight:400;font-size:.82rem;opacity:.85}
+.mode.prac{background:var(--leaf);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--leaf) 60%,#000)}
+.mode.exam{background:var(--sky);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--sky) 60%,#000)}
+.mode:disabled{opacity:.5;cursor:default}
+.note{background:var(--sun-soft);border-radius:14px;padding:10px 14px;font-size:.9rem;margin:0;text-align:right}
+.note.info{background:var(--sky-soft)}
+.note ol{margin:6px 0 0;padding-inline-start:20px}
+.ok-mic{font-family:var(--display);color:var(--leaf);font-size:1.05rem;margin:0}
+.fld{display:flex;flex-direction:column;gap:6px}
+.lbl{font-family:var(--display);font-size:1rem}
+.lbl small{color:var(--muted);font-family:var(--body);font-size:.8rem}
+.fld input{box-sizing:border-box;font-family:var(--display);font-size:1.3rem;width:100%;padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:var(--scene);color:var(--ink);text-align:center}
+.fld input:focus{outline:none;border-color:var(--leaf)}
+#phone{direction:ltr}
+.chips{display:flex;gap:8px}
+.chipb{white-space:nowrap;font-family:var(--display);font-size:1.05rem;padding:7px 18px;border-radius:99px;border:2px solid var(--line);background:var(--scene);color:var(--ink)}
+.chipb[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.err{color:var(--berry);text-align:center;min-height:1.2em;margin:0;font-size:.92rem}
+.tog{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.stat{background:var(--scene);border-radius:16px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.8rem}
+.list{display:flex;flex-direction:column;gap:4px;width:100%;max-height:22vh;overflow-y:auto}
+.list div{direction:ltr;font-family:var(--display);background:var(--scene);border-radius:10px;padding:4px 10px;text-align:left;font-size:.95rem}
+.faces{font-size:clamp(34px,6vh,52px);line-height:1}
+@media (max-height:640px){.mid.rec #dots{display:none}.mid.rec .msg small{display:none}#pr small{display:none}.ring{width:84px;height:84px}.screen{gap:6px;padding:10px 12px}.speed button{width:32px;height:32px;font-size:1rem}.tool{padding:4px 12px}.msg{padding:6px 12px;font-size:1rem}.speed span{font-size:.88rem}.sbox{padding:8px 10px 10px;min-height:96px}.sbox.exam{padding-top:22px}.pic{font-size:1.7rem}.sent{font-size:clamp(1.7rem,8.6vw,2.4rem)}.btn.big{font-size:1.1rem;padding:11px 24px}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.bar i,.w{transition:none}.ring.live .fg{animation:none;stroke-dasharray:289 0}}
+
+/* bookshelf */
+.shelf{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow-y:auto}
+.book{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;direction:ltr;
+  background:var(--scene);border:2px solid var(--line);border-radius:16px;padding:8px 14px;color:var(--ink)}
+.book:hover{border-color:var(--leaf)}
+.book .bi{grid-row:1/3;font-size:2rem;line-height:1}
+.book .bt{font-family:var(--display);font-weight:600;font-size:1.3rem}
+.book .bs{font-family:var(--body);font-size:.82rem;color:var(--muted);direction:rtl;text-align:left}
+/* a whole story */
+.sbox.titled{padding-top:10px}
+.sbox.titled .story{position:static}
+.sent.long{font-size:clamp(1.7rem,min(8.4vw,5.6vh),2.8rem)}
+.sbox.full{justify-content:flex-start}
+.sbox.grow{flex:1;min-height:0;overflow-y:auto;justify-content:flex-start}
+.stitle{font-family:var(--display);font-weight:700;font-size:1.25rem;margin:0;direction:ltr;color:var(--leaf)}
+.stext{font-family:var(--display);font-weight:500;direction:ltr;text-align:left;margin:0;font-size:clamp(1.3rem,min(6.2vw,3.9vh),1.8rem);line-height:1.6}
+.grow .stext{font-size:clamp(1.25rem,min(5.9vw,3.6vh),1.75rem);line-height:1.42}
+.mid.fullmid .ring{width:clamp(72px,11vh,96px);height:clamp(72px,11vh,96px)}
+.mid.fullmid.compact{display:flex}
+.mid.fullmid.compact .recrow{display:none}
+.book{padding:6px 14px}.book .bi{font-size:1.75rem}
+.mid.fullmid{flex:none}
+.recrow{display:flex;align-items:center;gap:12px;justify-content:center}
+.clock{font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--berry);font-variant-numeric:tabular-nums}
+.mid.compact .recrow .clock{display:none}
+.foot .btn.sm{padding:9px 12px}
+
+/* exam menu */
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-height:0;overflow-y:auto;align-content:start}
+.act{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--scene);border:2px solid var(--line);border-radius:16px;padding:8px 4px;color:var(--ink)}
+.act:hover{border-color:var(--leaf)}
+.act .ai{font-size:1.7rem;line-height:1.1}
+.act .at{font-family:var(--display);font-weight:600;font-size:.98rem;line-height:1.15;text-align:center}
+.act .as{font-size:.72rem;color:var(--muted);text-align:center;line-height:1.2}
+#goExam small{font-size:.85rem;opacity:.9}
+/* rounds */
+.center1{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.bigear{width:clamp(80px,13vh,110px);height:clamp(80px,13vh,110px);border-radius:50%;background:var(--sky);color:#fff;font-size:2.4rem;box-shadow:0 5px 0 color-mix(in srgb,var(--sky) 60%,#000)}
+.bigear:active{transform:translateY(3px)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:10px 8px;font-size:1.2rem;font-weight:600;min-height:58px}
+.opt.en{font-family:var(--display);font-size:1.35rem}
+.opt:hover{border-color:var(--sky)}
+.opt.right,.chip.right,.cat.right,.card.right{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.opt.wrong,.chip.wrong,.cat.wrong,.card.wrong{background:var(--berry-soft);border-color:var(--berry);color:var(--berry)}
+.opt:disabled,.chip:disabled,.cat:disabled,.card:disabled,.pc:disabled{cursor:default}
+.fb{min-height:44px;display:flex;align-items:center;justify-content:center;flex:none;text-align:center}
+.fb .msg small{font-family:var(--body);font-size:.95rem}
+.bank{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bank .col{display:flex;flex-direction:column;gap:8px}
+.chip{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:8px 6px;font-size:1.15rem;min-height:50px}
+.chip.en{font-family:var(--display);font-size:1.3rem;font-weight:600}
+.chip.sel{border-color:var(--sky);background:var(--sky-soft);color:var(--sky)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.word1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,11vw,3.4rem);line-height:1.1}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cat{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--scene);border:2px solid var(--line);border-radius:16px;padding:10px 6px;font-size:1.1rem;font-weight:600;color:var(--ink);min-height:56px}
+.cat span{font-size:1.5rem}
+.picbig{font-size:clamp(3.6rem,13vh,5.5rem);line-height:1.1;text-align:center;background:var(--scene);border-radius:20px;padding:10px;letter-spacing:.05em}
+.sent2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,6.6vw,2rem);line-height:1.3;text-align:center}
+.sent2.q{font-size:clamp(1.2rem,5.6vw,1.6rem)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:var(--scene);border:2px solid var(--line);border-radius:18px;padding:8px 4px;font-size:clamp(2rem,9vw,2.8rem);line-height:1.15;min-height:clamp(90px,15vh,130px);color:var(--ink);word-break:break-all}
+.card.person,.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+.pvsky{font-size:1.4rem;position:absolute;top:4px;inset-inline-end:6px}
+.pvwho{font-size:clamp(2.2rem,10vw,3rem);line-height:1.1}
+.pvit{font-size:clamp(1.3rem,6vw,1.8rem);letter-spacing:.05em}
+.descbox{font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,5.4vw,1.5rem);line-height:1.45;background:var(--scene);border-radius:16px;padding:10px 12px;text-align:left}
+.descbox .tool{display:inline-flex;vertical-align:middle;padding:2px 10px;margin-inline-start:4px}
+.buildwrap{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+.buildwrap .descbox{font-size:clamp(1.05rem,4.8vw,1.35rem)}
+.preview{width:clamp(84px,24vw,110px);min-height:clamp(96px,15vh,130px);background:var(--scene);border:2px dashed var(--line);border-radius:18px}
+.rows{display:flex;flex-direction:column;gap:6px}
+.brow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.bl{font-size:.85rem;color:var(--muted);min-width:4.6em;flex:none}
+.pc{width:44px;height:44px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-size:1.5rem;padding:0;display:grid;place-items:center}
+.pc.on{border-color:var(--sky);background:var(--sky-soft)}
+.pc.on.wrong{border-color:var(--berry);background:var(--berry-soft)}
+.passage{font-family:var(--display);font-weight:500;font-size:clamp(1.05rem,4.8vw,1.3rem);line-height:1.5;background:var(--scene);border-radius:16px;padding:10px 12px;text-align:left;flex:1;min-height:0;overflow-y:auto}
+.passage b{color:var(--leaf);display:block}
+.he{margin:0;text-align:center;font-size:1.1rem;color:var(--sky);font-family:var(--body)}
+@media (max-height:640px){.opt{min-height:48px;padding:6px}.cat{min-height:46px;padding:6px}.chip{min-height:42px;padding:5px}.picbig{font-size:3.2rem;padding:6px}.card{min-height:84px}.pc{width:38px;height:38px;font-size:1.3rem}.fb{min-height:38px}.act{padding:5px 3px}.act .ai{font-size:1.4rem}}
+
+.opt .ohe{display:block;font-family:var(--body);font-size:.8rem;font-weight:400;opacity:.75;margin-top:2px}
+.buildwrap + .he{font-size:.9rem;line-height:1.15;margin-top:-6px}
+
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.opts.five{grid-template-columns:1fr 1fr}
+.opts.five .opt:last-child{grid-column:1 / -1}
+.opts.hideHe .ohe{visibility:hidden}
+.gapw{display:inline-block;min-width:3.2em;border-bottom:3px dashed var(--sky);color:var(--sky);text-align:center}
+.gapw.done{border-bottom-style:solid;color:var(--leaf)}
+.opts.one{gap:7px}
+@media (max-height:640px){.opts.one .opt{min-height:36px;padding:4px 8px;font-size:.98rem}.opts.one{gap:5px}}
+@media (max-height:620px){.opts.one .opt{font-size:.9rem;min-height:32px;line-height:1.2}.chip{min-height:36px;padding:3px 5px;font-size:.95rem}.bank .col{gap:5px}}
+.card.mon{padding:4px;display:flex;align-items:center;justify-content:center}
+.card.mon svg{max-height:clamp(80px,14vh,120px)}
+.sent2.talk{font-size:1.05rem;line-height:1.35}
+.opts.one{grid-template-columns:1fr}
+.opts.one .opt{font-size:1.1rem;min-height:50px}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <h1 id="ttl">הכנה למבחן</h1>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <main id="app"></main>
+  <footer class="copy">© כל הזכויות שמורות ל-<span lang="en" dir="ltr">genulogic</span></footer>
+</div>
+
+<script>
+/* ---------- exam vocabulary: the 38 items on the school's topic sheet ---------- */
+const CATS = {
+  body:   {he:'הגוף',          icon:'👃'},
+  family: {he:'משפחה',         icon:'👨‍👩‍👦'},
+  sport:  {he:'ספורט',         icon:'⚽'},
+  weather:{he:'מזג אוויר',     icon:'🌦️'},
+  clothes:{he:'בגדים',         icon:'👕'},
+  verbs:  {he:'דברים שעושים', icon:'🏃'}
+};
+const VOCAB = [
+  {en:'nose',         he:'אף',               pic:'👃', cat:'body'},
+  {en:'mouth',        he:'פה',               pic:'👄', cat:'body'},
+  {en:'eyes',         he:'עיניים',           pic:'👀', cat:'body'},
+  {en:'ears',         he:'אוזניים',          pic:'👂', cat:'body'},
+  {en:'basketball',   he:'כדורסל',           pic:'🏀', cat:'sport'},
+  {en:'football',     he:'כדורגל',           pic:'⚽', cat:'sport'},
+  {en:'pool',         he:'בריכה',            pic:'🏊', cat:'sport'},
+  {en:'father',       he:'אבא',              pic:'👨', cat:'family'},
+  {en:'mother',       he:'אמא',              pic:'👩', cat:'family'},
+  {en:'brother',      he:'אח',               pic:'👦', cat:'family'},
+  {en:'children',     he:'ילדים',            pic:'🧒🧒', cat:'family'},
+  {en:'cold',         he:'קר',               pic:'🥶', cat:'weather'},
+  {en:'warm',         he:'חמים',             pic:'🌤️', cat:'weather'},
+  {en:'sunny',        he:'שמשי',             pic:'☀️', cat:'weather'},
+  {en:'snowy',        he:'מושלג',            pic:'❄️', cat:'weather'},
+  {en:'weather',      he:'מזג אוויר',        pic:'🌦️', cat:'weather'},
+  {en:'pants',        he:'מכנסיים',          pic:'👖', cat:'clothes'},
+  {en:'shirt',        he:'חולצה',            pic:'👕', cat:'clothes'},
+  {en:'dress',        he:'שמלה',             pic:'👗', cat:'clothes'},
+  {en:'boots',        he:'מגפיים',           pic:'👢', cat:'clothes'},
+  {en:'coat',         he:'מעיל',             pic:'🧥', cat:'clothes'},
+  {en:'socks',        he:'גרביים',           pic:'🧦', cat:'clothes'},
+  {en:'eat',          he:'לאכול',            pic:'🍽️', cat:'verbs'},
+  {en:'play',         he:'לשחק',             pic:'🤸', cat:'verbs'},
+  {en:'read',         he:'לקרוא',            pic:'📖', cat:'verbs'},
+  {en:'come',         he:'לבוא',             pic:'👋', cat:'verbs'},
+  {en:'sleep',        he:'לישון',            pic:'😴', cat:'verbs'},
+  {en:'run',          he:'לרוץ',             pic:'🏃', cat:'verbs'},
+  {en:'funny',        he:'מצחיק',            pic:'😂'},
+  {en:'okay',         he:'בסדר',             pic:'👌'},
+  {en:'near',         he:'קרוב ל…',          pic:'📍'},
+  {en:'who',          he:'מי?',              pic:'❓'},
+  {en:'has',          he:'יש',               pic:'🤲'},
+  {en:'good for you', he:'בריא לך',          pic:'🥗'},
+  {en:'I can',        he:'אני יכול/ה',       pic:'💪'},
+  {en:"I can't",      he:'אני לא יכול/ה',    pic:'🚫'},
+  {en:'I want',       he:'אני רוצה',         pic:'🙋'},
+  {en:"I don't want", he:'אני לא רוצה',      pic:'🙅'}
+];
+
+/* Part 4: a picture and a sentence — does the sentence fit the picture? */
+const YESNO = [
+  {pic:'☀️😎',     en:'It is sunny.', he:'שמשי.',                     ok:true},
+  {pic:'❄️⛄',     en:'It is warm.', he:'חמים.',                      ok:false},
+  {pic:'👧👗',     en:'She has a dress.', he:'יש לה שמלה.',                 ok:true},
+  {pic:'👦🏀',     en:'He can play football.', he:'הוא יכול לשחק כדורגל.',            ok:false},
+  {pic:'😴🛏️',    en:'I want to sleep.', he:'אני רוצה לישון.',                 ok:true},
+  {pic:'🏃‍♂️💨',   en:'He can run.', he:'הוא יכול לרוץ.',                      ok:true},
+  {pic:'🧒🧒🏊',   en:'The children are in the pool.', he:'הילדים בבריכה.',    ok:true},
+  {pic:'👨🧥',     en:'Father has a coat.', he:'לאבא יש מעיל.',               ok:true},
+  {pic:'👩👖',     en:'Mother has a dress.', he:'לאמא יש שמלה.',              ok:false},
+  {pic:'🧦🧦',     en:'I have boots.', he:'יש לי מגפיים.',                    ok:false},
+  {pic:'🤡😂',     en:'It is funny.', he:'זה מצחיק.',                     ok:true},
+  {pic:'🌨️🧥👢',  en:'It is snowy. I have a coat and boots.', he:'מושלג. יש לי מעיל ומגפיים.', ok:true},
+  {pic:'👦📖',     en:'My brother can read.', he:'אחי יכול לקרוא.',             ok:true},
+  {pic:'🍕😋',     en:"I don't want to eat.", he:'אני לא רוצה לאכול.',             ok:false},
+  {pic:'👂👂',     en:'I have big eyes.', he:'יש לי עיניים גדולות.',                 ok:false},
+  {pic:'🥶❄️',     en:'It is cold.', he:'קר.',                      ok:true}
+];
+
+/* Part 5: a sentence — which picture fits? (first picture is the right one; the app shuffles) */
+const PICK = [
+  {en:'It is snowy.', he:'מושלג.',                    pics:['❄️⛄','☀️😎','🌧️☔']},
+  {en:'He can play basketball.', he:'הוא יכול לשחק כדורסל.',         pics:['⛹️🏀','⚽🥅','🏊']},
+  {en:'She has a coat.', he:'יש לה מעיל.',                 pics:['👧🧥','👧👗','👧👖']},
+  {en:'The children are in the pool.', he:'הילדים בבריכה.',   pics:['🧒🧒🏊','🧒🧒⚽','🧒🧒📖']},
+  {en:'I want to sleep.', he:'אני רוצה לישון.',                pics:['😴🛏️','😋🍽️','🏃💨']},
+  {en:'Mother can read.', he:'אמא יכולה לקרוא.',                pics:['👩📖','👩🏃','👨📖']},
+  {en:'I have big ears.', he:'יש לי אוזניים גדולות.',                pics:['👂','👃','👀']},
+  {en:'Father can run.', he:'אבא יכול לרוץ.',                 pics:['👨🏃','👩🏃','👨😴']},
+  {en:'It is warm and sunny.', he:'חמים ושמשי.',           pics:['🌤️😎','❄️🥶','🌧️☔']},
+  {en:'I have socks.', he:'יש לי גרביים.',                   pics:['🧦','👢','👕']},
+  {en:'My brother can play football.', he:'אחי יכול לשחק כדורגל.',   pics:['👦⚽','👦🏀','👦📖']},
+  {en:'The boy has a funny nose.', he:'לילד יש אף מצחיק.',       pics:['👦👃😂','👦👂','👦👄']}
+];
+
+/* Parts 6–7: people to describe and to build */
+const PEOPLE = [
+  {k:'boy',    e:'👦', pr:'He',  intro:'This is a boy.'},
+  {k:'girl',   e:'👧', pr:'She', intro:'This is a girl.'},
+  {k:'father', e:'👨', pr:'He',  intro:'This is Father.'},
+  {k:'mother', e:'👩', pr:'She', intro:'This is Mother.'}
+];
+const TOPS = [
+  {k:'shirt', e:'👕', a:'a shirt'}, {k:'dress', e:'👗', a:'a dress'},
+  {k:'coat',  e:'🧥', a:'a coat'},  {k:'pants', e:'👖', a:'pants'}
+];
+const FEET = [{k:'boots', e:'👢', a:'boots'}, {k:'socks', e:'🧦', a:'socks'}];
+const SKY  = [{k:'sunny', e:'☀️', s:'It is sunny.'}, {k:'snowy', e:'❄️', s:'It is snowy.'}, {k:'warm', e:'🌤️', s:'It is warm.'}];
+
+/* Part 8: short passages with questions */
+const PASSAGES = [
+  {title:'A Snowy Day', icon:'❄️',
+   he:['זה יום מושלג.','קר.','לדן יש מעיל ומגפיים.','לדן יש אח.','קוראים לו טום.','טום לא רוצה לשחק בשלג.','הוא רוצה לישון.','דן וטום אוכלים ארוחת צהריים עם אמא.','אבא מצחיק.'],
+   text:['It is a snowy day.','It is cold.','Dan has a coat and boots.','Dan has a brother.','His name is Tom.',
+         'Tom does not want to play in the snow.','He wants to sleep.','Dan and Tom eat lunch with Mother.','Father is funny.'],
+   qs:[
+     {q:'It is sunny.', he:'שמשי.',                      a:['No','Yes']},
+     {q:'Dan has a coat and boots.', he:'לדן יש מעיל ומגפיים.',         a:['Yes','No']},
+     {q:'Tom is Dan\'s brother.', he:'טום הוא האח של דן.',            a:['Yes','No']},
+     {q:'Tom wants to play in the snow.', he:'טום רוצה לשחק בשלג.',    a:['No','Yes']},
+     {q:'Who is funny?', he:'מי מצחיק?',                     a:['Father','Mother','Tom']},
+     {q:'What does Tom want?', he:'מה טום רוצה?',               a:['to sleep','to eat','to run']}
+   ]},
+  {title:'At the Pool', icon:'🏊',
+   he:['זה יום חמים ושמשי.','הילדים בבריכה.','מיה ליד הבריכה עם אמא שלה.','למיה יש כובע מצחיק.','מיה רוצה לשחק כדורגל.','אמא שלה לא יכולה לשחק.','היא רוצה לקרוא ספר.','"בסדר," אומרת מיה.','"אני יכולה לשחק עם החברים שלי."'],
+   text:['It is a warm and sunny day.','The children are at the pool.','Mia is near the pool with her mother.',
+         'Mia has a funny hat.','Mia wants to play football.','Her mother can\'t play.','She wants to read a book.',
+         '"Okay," says Mia.','"I can play with my friends."'],
+   qs:[
+     {q:'It is a snowy day.', he:'זה יום מושלג.',                a:['No','Yes']},
+     {q:'The children are at the pool.', he:'הילדים בבריכה.',     a:['Yes','No']},
+     {q:'Mia has a funny hat.', he:'למיה יש כובע מצחיק.',              a:['Yes','No']},
+     {q:'Mother wants to play football.', he:'אמא רוצה לשחק כדורגל.',    a:['No','Yes']},
+     {q:'What does Mother want?', he:'מה אמא רוצה?',            a:['to read a book','to sleep','to eat']},
+     {q:'Who can play with Mia?', he:'מי יכול לשחק עם מיה?',            a:['her friends','her mother','her father']}
+   ]}
+];
+
+/* Hebrew for the answers of the reading questions */
+const ANS_HE = {'Yes':'כן','No':'לא','Father':'אבא','Mother':'אמא','Tom':'טום','to sleep':'לישון','to eat':'לאכול','to run':'לרוץ',
+  'to read a book':'לקרוא ספר','her friends':'החברים שלה','her mother':'אמא שלה','her father':'אבא שלה'};
+/* Hebrew for the character sentences */
+const PEOPLE_HE = {boy:'זה ילד.', girl:'זו ילדה.', father:'זה אבא.', mother:'זו אמא.'};
+const ITEM_HE = {shirt:'חולצה', dress:'שמלה', coat:'מעיל', pants:'מכנסיים', boots:'מגפיים', socks:'גרביים', sunny:'שמשי.', snowy:'מושלג.', warm:'חמים.'};
+
+/* ===== words and questions from the book pages (sh words, "Do you want…?", monsters, Word Time) ===== */
+const BOOK = [
+  {en:'shop',    he:'חנות',      pic:'🏪', cat:'sh'}, {en:'short',  he:'קצר',      pic:'📏', cat:'sh'},
+  {en:'fish',    he:'דג',        pic:'🐟', cat:'sh'}, {en:'sheep',  he:'כבשה',     pic:'🐑', cat:'sh'},
+  {en:'shoes',   he:'נעליים',    pic:'👟', cat:'sh'}, {en:'English',he:'אנגלית',   pic:'🔤', cat:'sh'},
+  {en:'she',     he:'היא',       pic:'👧', cat:'sh'}, {en:'shirt',  he:'חולצה',    pic:'👕', cat:'sh'},
+  {en:'pants',   he:'מכנסיים',   pic:'👖', cat:'wear'}, {en:'boots', he:'מגפיים',  pic:'👢', cat:'wear'},
+  {en:'dress',   he:'שמלה',      pic:'👗', cat:'wear'}, {en:'wear',  he:'ללבוש',   pic:'🧥', cat:'wear'},
+  {en:'socks',   he:'גרביים',    pic:'🧦', cat:'wear'}, {en:'sandals',he:'סנדלים', pic:'🩴', cat:'wear'},
+  {en:'new',     he:'חדש',       pic:'✨', cat:'wear'}, {en:'Do you want…?', he:'אתה רוצה…? / את רוצה…?', pic:'❓', cat:'wear'},
+  {en:'Yes, I do.', he:'כן, אני רוצה.', pic:'👍', cat:'wear'}, {en:'No, I don\'t.', he:'לא, אני לא רוצה.', pic:'👎', cat:'wear'},
+  {en:'white',   he:'לבן',       pic:'⚪', cat:'color'}, {en:'black', he:'שחור',    pic:'⚫', cat:'color'},
+  {en:'gray',    he:'אפור',      pic:'🩶', cat:'color'}, {en:'blue',  he:'כחול',    pic:'🔵', cat:'color'},
+  {en:'brown',   he:'חום',       pic:'🟤', cat:'color'}, {en:'yellow',he:'צהוב',    pic:'🟡', cat:'color'},
+  {en:'eye',     he:'עין',       pic:'👁️', cat:'face'}, {en:'eyes',  he:'עיניים',  pic:'👀', cat:'face'},
+  {en:'nose',    he:'אף',        pic:'👃', cat:'face'}, {en:'mouth', he:'פה',      pic:'👄', cat:'face'},
+  {en:'big',     he:'גדול',      pic:'🐘', cat:'face'}, {en:'tall',  he:'גבוה',    pic:'🦒', cat:'face'},
+  {en:'sky',     he:'שמיים',     pic:'🌌', cat:'home'}, {en:'cloud', he:'ענן',     pic:'☁️', cat:'home'},
+  {en:'mother',  he:'אמא',       pic:'👩', cat:'home'}, {en:'father',he:'אבא',     pic:'👨', cat:'home'},
+  {en:'picture', he:'תמונה',     pic:'🖼️', cat:'home'}, {en:'home',  he:'בית',     pic:'🏠', cat:'home'},
+  {en:'too',     he:'גם',        pic:'➕', cat:'home'}, {en:'sleep', he:'לישון',   pic:'😴', cat:'home'},
+  {en:'bed',     he:'מיטה',      pic:'🛏️', cat:'home'}, {en:'nice',  he:'נחמד, יפה', pic:'😊', cat:'home'},
+  {en:'funny',   he:'מצחיק',     pic:'😂', cat:'home'}, {en:'There\'s…', he:'יש…', pic:'👉', cat:'home'}
+];
+// "Circle the picture": a short talk, then the right picture (first) and a wrong one
+const DIALOGS = [
+  {lines:['Do you want white pants?','Yes, I want white pants.'], he:'אתה רוצה מכנסיים לבנים? כן, אני רוצה מכנסיים לבנים.', pics:['⚪👖','⚪👕']},
+  {lines:['Do you want white shoes?','No, I don\'t.','Do you want black shoes?','Yes, I do.'], he:'אתה רוצה נעליים לבנות? לא. אתה רוצה נעליים שחורות? כן.', pics:['⚫👟','⚪👟']},
+  {lines:['Do you want a new shirt?','Yes, I do. I want new pants too.'], he:'את רוצה חולצה חדשה? כן. אני רוצה גם מכנסיים חדשים.', pics:['👕👖','👕']},
+  {lines:['Do you want socks?','No, I don\'t want socks. I have sandals.'], he:'אתה רוצה גרביים? לא, אני לא רוצה גרביים. יש לי סנדלים.', pics:['🩴','🧦']},
+  {lines:['Do you want a dress?','Yes, I want a yellow dress.'], he:'את רוצה שמלה? כן, אני רוצה שמלה צהובה.', pics:['🟡👗','🔵👗']},
+  {lines:['Do you want boots?','No, I don\'t. I want shoes.'], he:'אתה רוצה מגפיים? לא. אני רוצה נעליים.', pics:['👟','👢']},
+  {lines:['Do you want blue pants?','No, I don\'t.','Do you want black pants?','Yes, I do.'], he:'אתה רוצה מכנסיים כחולים? לא. אתה רוצה מכנסיים שחורים? כן.', pics:['⚫👖','🔵👖']},
+  {lines:['Do you want a fish?','No, I don\'t. I want a sheep.'], he:'אתה רוצה דג? לא. אני רוצה כבשה.', pics:['🐑','🐟']}
+].map(d => ({...d, en: d.lines.join(' ')}));
+// "Write yes or no" + Word Time: what does the sentence mean? (first is right)
+const MEAN = [
+  {en:'I have a nice home.',          he:['יש לי בית נחמד.','יש לי מיטה נחמדה.','אין לי בית.']},
+  {en:'I sleep in a big bed.',        he:['אני ישן במיטה גדולה.','אני ישן בבית גדול.','אני רוצה מיטה גדולה.']},
+  {en:'My mother is funny.',          he:['אמא שלי מצחיקה.','אבא שלי מצחיק.','אמא שלי גבוהה.']},
+  {en:'My father is tall.',           he:['אבא שלי גבוה.','אבא שלי מצחיק.','אמא שלי גבוהה.']},
+  {en:'My mother is at home.',        he:['אמא שלי בבית.','אמא שלי בחנות.','אבא שלי בבית.']},
+  {en:'There\'s a cloud in the sky.', he:['יש ענן בשמיים.','יש שמש בשמיים.','אין עננים בשמיים.']},
+  {en:'I have a picture of my father.', he:['יש לי תמונה של אבא שלי.','יש לי תמונה של אמא שלי.','אבא שלי בתמונה גדולה.']},
+  {en:'She has a short dress.',       he:['יש לה שמלה קצרה.','יש לה חולצה קצרה.','יש לו שמלה ארוכה.']},
+  {en:'I want new pants too.',        he:['אני רוצה גם מכנסיים חדשים.','אני לא רוצה מכנסיים חדשים.','יש לי מכנסיים חדשים.']},
+  {en:'I have sandals.',              he:['יש לי סנדלים.','יש לי גרביים.','אני רוצה סנדלים.']},
+  {en:'Do you want black shoes?',     he:['אתה רוצה נעליים שחורות?','יש לך נעליים שחורות?','אתה רוצה נעליים לבנות?']},
+  {en:'The sheep is in the shop.',    he:['הכבשה בחנות.','הדג בחנות.','הכבשה בבית.']},
+  {en:'She can speak English.',       he:['היא יכולה לדבר אנגלית.','הוא יכול לדבר אנגלית.','היא לא מדברת אנגלית.']},
+  {en:'Zorg has a big mouth too.',    he:['גם לזורג יש פה גדול.','לזורג יש פה קטן.','גם לזורג יש אף גדול.']}
+];
+// monsters: names and colors (Hebrew forms: male, female, female plural)
+const MON_NAMES = [['Mork','מורק'],['Dash','דאש'],['Gorzo','גורזו'],['Zorg','זורג'],['Blip','בליפ'],['Tiko','טיקו']];
+const MCOL = {
+  gray:  {hex:'#8e959c', m:'אפור', f:'אפורה', fp:'אפורות'},
+  blue:  {hex:'#2f7fe0', m:'כחול', f:'כחולה', fp:'כחולות'},
+  black: {hex:'#1f2328', m:'שחור', f:'שחורה', fp:'שחורות'},
+  brown: {hex:'#8a5a2b', m:'חום',  f:'חומה',  fp:'חומות'},
+  yellow:{hex:'#f2c418', m:'צהוב', f:'צהובה', fp:'צהובות'},
+  red:   {hex:'#e0413b', m:'אדום', f:'אדומה', fp:'אדומות'}
+};
+// the book's words join the word list (sort topics where they fit; 'sh' words are heard against each other)
+(() => {
+  const CAT = {shoes:'clothes', shirt:'clothes', pants:'clothes', boots:'clothes', dress:'clothes', socks:'clothes', sandals:'clothes',
+               wear:'verbs', sleep:'verbs', eye:'body', sky:'weather', cloud:'weather', mother:'family', father:'family'};
+  BOOK.forEach(b => {
+    if (VOCAB.some(v => v.en === b.en)) return;
+    const w = {en:b.en, he:b.he, pic:b.pic}; if (CAT[b.en]) w.cat = CAT[b.en]; if (b.cat === 'sh') w.snd = 'sh';
+    VOCAB.push(w);
+  });
+  VOCAB.forEach(v => { if (['shirt','shoes'].includes(v.en)) v.snd = 'sh'; });
+})();
+// picture + sentence (yes / no), in the book's words
+YESNO.push(
+  {pic:'🐑🏪', en:'The sheep is in the shop.', he:'הכבשה בחנות.', ok:true},
+  {pic:'☁️🌌', en:'There\'s a cloud in the sky.', he:'יש ענן בשמיים.', ok:true},
+  {pic:'😴🛏️', en:'I sleep in a big bed.', he:'אני ישן במיטה גדולה.', ok:true},
+  {pic:'👩😂', en:'My mother is funny.', he:'אמא שלי מצחיקה.', ok:true},
+  {pic:'🏠😊', en:'I have a nice home.', he:'יש לי בית נחמד.', ok:true},
+  {pic:'🟡👗', en:'She has a yellow dress.', he:'יש לה שמלה צהובה.', ok:true},
+  {pic:'🩴', en:'I have socks.', he:'יש לי גרביים.', ok:false},
+  {pic:'⚫👟', en:'I have white shoes.', he:'יש לי נעליים לבנות.', ok:false},
+  {pic:'🐟', en:'I have a sheep.', he:'יש לי כבשה.', ok:false},
+  {pic:'🔵👖', en:'I want black pants.', he:'אני רוצה מכנסיים שחורים.', ok:false}
+);
+// "Circle the picture": the short talks join the sentence → picture activity
+PICK.push(...DIALOGS);
+
+/* ---------- the child's details (asked once, kept on this phone) ---------- */
+
+/* ===== level 2: harder sentences, every talk has 3 pictures, fill-in-the-gap ===== */
+MCOL.white = {hex:'#ffffff', m:'לבן', f:'לבנה', fp:'לבנות'};
+YESNO.push(
+  {pic:'👨🧥🧦', en:'Father has a coat and boots.', he:'לאבא יש מעיל ומגפיים.', ok:false},
+  {pic:'🌤️👧👗', en:'It is warm. She has a dress.', he:'חמים. יש לה שמלה.', ok:true},
+  {pic:'❄️👦🧥', en:'It is snowy. He has a shirt.', he:'מושלג. יש לו חולצה.', ok:false},
+  {pic:'⚫👢', en:'I have black boots.', he:'יש לי מגפיים שחורים.', ok:true},
+  {pic:'⚪👟', en:'I want white shoes.', he:'אני רוצה נעליים לבנות.', ok:true},
+  {pic:'🌤️👦👢', en:'It is warm. He has sandals.', he:'חמים. יש לו סנדלים.', ok:false},
+  {pic:'👩👢', en:'Mother has boots.', he:'לאמא יש מגפיים.', ok:true},
+  {pic:'🌤️🩴', en:'It is warm. I have sandals.', he:'חמים. יש לי סנדלים.', ok:true},
+  {pic:'❄️👢', en:'It is cold. I want boots.', he:'קר. אני רוצה מגפיים.', ok:true},
+  {pic:'⚪🧦', en:'I have black socks.', he:'יש לי גרביים שחורים.', ok:false},
+  {pic:'❄️🥶', en:'It is warm.', he:'חמים.', ok:false}
+);
+const THIRD = ['⚫👖','⚫👢','👖','👢','🟡👕','🩴','⚫👕','🐄'];
+DIALOGS.forEach((d,i) => { if (d.pics.length < 3) d.pics.push(THIRD[i] || '❓'); });
+const MORE_TALKS = [
+  {lines:['Do you want black boots?','No, I don\'t.','Do you want white boots?','Yes, I do.'], he:'אתה רוצה מגפיים שחורים? לא. אתה רוצה מגפיים לבנים? כן.', pics:['⚪👢','⚫👢','⚪👟']},
+  {lines:['Is it warm?','Yes, it is. I don\'t want boots. I want sandals.'], he:'חמים? כן. אני לא רוצה מגפיים. אני רוצה סנדלים.', pics:['🌤️🩴','❄️👢','🌤️👢']},
+  {lines:['Is it warm?','No, it is cold. I want boots.'], he:'חמים? לא, קר. אני רוצה מגפיים.', pics:['❄️👢','🌤️🩴','❄️🩴']},
+  {lines:['Do you want white socks?','No, I want black socks.'], he:'אתה רוצה גרביים לבנים? לא, אני רוצה גרביים שחורים.', pics:['⚫🧦','⚪🧦','⚫👟']},
+  {lines:['Do you want black shoes?','No, I don\'t.','Do you want white shoes?','Yes, I do.'], he:'אתה רוצה נעליים שחורות? לא. אתה רוצה נעליים לבנות? כן.', pics:['⚪👟','⚫👟','⚪👢']}
+].map(d => ({...d, en: d.lines.join(' ')}));
+PICK.push(...MORE_TALKS);
+// meaning questions get a fourth answer
+MEAN.forEach((m,i) => { if (m.he.length < 4) m.he.push(MEAN[(i+5) % MEAN.length].he[0]); });
+MEAN.push(
+  {en:'It is warm. I don\'t want boots.', he:['חמים. אני לא רוצה מגפיים.','קר. אני רוצה מגפיים.','חמים. אני רוצה מגפיים.','יש לי מגפיים חמים.']},
+  {en:'Do you want white shoes? No, I don\'t.', he:['אתה רוצה נעליים לבנות? לא.','אתה רוצה נעליים שחורות? לא.','אתה רוצה נעליים לבנות? כן.','יש לך נעליים לבנות? לא.']},
+  {en:'I have black boots and white socks.', he:['יש לי מגפיים שחורים וגרביים לבנים.','יש לי מגפיים לבנים וגרביים שחורים.','אני רוצה מגפיים שחורים.','יש לי נעליים שחורות וגרביים לבנים.']}
+);
+// fill in the gap (the first word is right)
+const GAPS = [
+  {s:'It is ___. I have sandals.', he:'חמים. יש לי סנדלים.', a:['warm','snowy','cold','boots']},
+  {s:'It is snowy. I want ___.', he:'מושלג. אני רוצה מגפיים.', a:['boots','sandals','fish','sky']},
+  {s:'It is cold. I have a coat and ___.', he:'קר. יש לי מעיל ומגפיים.', a:['boots','sandals','fish','warm']},
+  {s:'It is ___ and sunny.', he:'חמים ושמשי.', a:['warm','snowy','cold','tall']},
+  {s:'Do you want ___ shoes? Yes, I want black shoes.', he:'אתה רוצה נעליים שחורות? כן, אני רוצה נעליים שחורות.', a:['black','white','new','yellow']},
+  {s:'I don\'t want black socks. I want ___ socks.', he:'אני לא רוצה גרביים שחורים. אני רוצה גרביים לבנים.', a:['white','black','short','big']},
+  {s:'My ___ is at home.', he:'אמא שלי בבית.', a:['mother','sky','cloud','shop']},
+  {s:'There\'s a ___ in the sky.', he:'יש ענן בשמיים.', a:['cloud','bed','fish','shoes']},
+  {s:'I sleep in a big ___.', he:'אני ישן במיטה גדולה.', a:['bed','mouth','shop','eye']},
+  {s:'Zorg has a big ___. It\'s yellow.', he:'לזורג יש פה גדול. הוא צהוב.', a:['mouth','home','sky','sheep']},
+  {s:'Mork has one gray ___.', he:'למורק יש עין אפורה אחת.', a:['eye','eyes','bed','socks']},
+  {s:'She has a short ___.', he:'יש לה שמלה קצרה.', a:['dress','fish','nose','English']},
+  {s:'My father is ___.', he:'אבא שלי גבוה.', a:['tall','socks','shop','eyes']},
+  {s:'I want new pants ___.', he:'אני רוצה גם מכנסיים חדשים.', a:['too','she','sky','fish']}
+];
+
+const SHEET = new Set(['nose','mouth','eyes','ears','basketball','football','father','mother','brother','pool','cold','warm','sunny','snowy','weather','funny','eat','play','read','come','okay','near','children','who','pants','shirt','dress','boots','coat','socks','good for you','I can',"I can't",'I want',"I don't want",'has','sleep','run']);
+VOCAB.splice(0, VOCAB.length, ...VOCAB.filter(w => SHEET.has(w.en)));
+let PROFILE = null;
+try{ PROFILE = JSON.parse(localStorage.getItem('reader1')||'null'); }catch(_){}
+const G = (m, f) => PROFILE && PROFILE.gender==='f' ? f : m;
+const KID = () => (PROFILE && PROFILE.name) || 'אלוף';
+function saveProfile(p){ PROFILE = p; try{ localStorage.setItem('reader1', JSON.stringify(p)); }catch(_){} }
+// Israeli mobile number → international form for WhatsApp ("050-1234567" → "972501234567")
+function intlPhone(raw){
+  let d = (raw||'').replace(/\D/g,'');
+  if (d.startsWith('972')) d = d.slice(3);
+  if (d.startsWith('0')) d = d.slice(1);
+  return /^5\d{8}$/.test(d) ? '972'+d : '';
+}
+
+const PASS = 70, MAX_TRIES = 3, MAX_MISSES = 2;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const CHEER_WIN = () => [`מצוין ${KID()}! 🎉`,`איזו קריאה יפה, ${KID()}! ⭐`,`בדיוק ככה, ${KID()}! 🏆`,`כל הכבוד ${KID()}! 👏`];
+const CHEER_FAIL = () => [`לא נורא ${KID()}! עוד קצת תרגול וזה יגיע 💪`,`כל הכבוד על הניסיון, ${KID()}! 🌟`,`יופי שניסית, ${KID()}! ${G('תקשיב','תקשיבי')} איך קוראים את המשפט 😊`];
+const SORRY = () => `כנראה יש תקלה אצלנו באפליקציה. אנחנו מתנצלים, ${KID()}! אנחנו בטוחים ש${G('קראת','קראת')} כמו שצריך 💙`;
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const UA = navigator.userAgent || '';
+const IN_APP = /FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\/|; wv\)|Telegram/i.test(UA);
+const LOCAL = !/^https?:$/.test(location.protocol);
+const IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const BLOCKED = IN_APP || LOCAL || !window.isSecureContext || !SR;
+let micReady = false;
+// Reading-aloud speed, chosen with the 🐢/🐇 buttons and remembered on this phone
+const SPEEDS = [{r:.45, label:'🐢 לאט מאוד'}, {r:.6, label:'🐢 לאט'}, {r:.75, label:'רגיל'}, {r:.9, label:'🐇 מהר'}, {r:1.05, label:'🐇 מהר מאוד'}];
+let speed = 2;
+try{ const v = parseInt(localStorage.getItem('readSpeed'),10); if (v>=0 && v<SPEEDS.length) speed = v; }catch(_){}
+let mode = 'prac', order = [], idx = 0, results = [], cur = null;
+
+const app = document.getElementById('app');
+const $ = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const shuffled = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]} return b; };
+function screen(html, cls=''){ app.innerHTML = `<section class="screen ${cls}">${html}</section>`; }
+
+/* ---------- matching what was heard against the sentence ----------
+   Kinder than plain speech-to-text:
+   • every alternative the phone offers, from every partial and final result, is pooled;
+   • each word is matched on its own, so order and extra words don't matter;
+   • spellings the phone often writes instead (chat for Chad, launch for lunch…), plurals,
+     same-sounding words and near spellings all count;
+   • small words (a, the, is) weigh half, since phones often drop them even when said. */
+const SOFT = new Set(['a','an','the','is']);
+const ALIAS = {
+  chad:['chat','shad','jad','chard','chads','chadd','tad','chaz','chet'],
+  kitchen:['kitchens','kitchin','kitten','chicken'],
+  lunch:['launch','lunches','lunge','lunj'],
+  sandwich:['sandwiches','sandwhich','sanwich','samwich'],
+  chips:['chip','ships','cheaps','chimps','tips'],
+  chair:['share','cher','chare','chairs','cheer'],
+  needs:['need','knees','kneads','neds','nids'],
+  new:['knew','nu','now'],
+  oh:['o','ohh','owe','oo'], no:['know','noh'],
+  he:['hi','hee'], she:['shee','see'], has:['his','haz','had','as'],
+  is:['his','its'], in:['inn','and'], on:['an','own'],
+  hen:['hand','hun','ham'], egg:['ag','eck','eggs'], pen:['pan','penn','pin'],
+  hat:['had','hot','hut'], bag:['back','beg','bug'], big:['bake','pig'],
+  desk:['disk','desks'], box:['books','bucks','fox'], dog:['dug','dock','doug'],
+  cat:['kat','cut','kit'], dan:['den','dawn','done'], tall:['tal','toll','towel'],
+  pupil:['people','pupils','puple'], teacher:['teachers','teach','teach her'],
+  rabbit:['rabbits','rabid','robert'], small:['smol','smell'], ball:['bowl','bol','bull'],
+  book:['books','buck'], car:['cars','core'], boy:['boi','buoy'], girl:['girls','gal','grill'],
+  happy:['happi','hippie'], friend:['friends','fred'], sister:['sisters'], brother:['brothers','bother'],
+  house:['horse','houses'], my:['mai','mi'], the:['da','de','duh'], a:['uh','ah']
+};
+var norm = function(s){ return (s||'').toLowerCase().replace(/[’']s\b/g,'').replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim(); }
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const sim = (a,b) => (!a||!b) ? 0 : 1-lev(a,b)/Math.max(a.length,b.length);
+// consonant skeleton with voiced/unvoiced merged: bag≈back, hen≈hand
+function skel(w){
+  return w.replace(/ck|q/g,'k').replace(/ph/g,'f').replace(/ch|sh|j/g,'c').replace(/[bp]/g,'p').replace(/[dt]/g,'t').replace(/[gk]/g,'k')
+          .replace(/[vf]/g,'f').replace(/[zs]/g,'s').replace(/(.)\1+/g,'$1').replace(/[aeiouyw]/g,'').replace(/n(t|k)$/,'n');
+}
+// sentence → its words, with display text and the bare word used for matching
+function words(en){ return en.split(' ').map(t => ({t, k: norm(t).replace(/ /g,'')})); }
+function wordOk(target, tok){
+  if (!tok) return false;
+  if (tok===target || (ALIAS[target]||[]).includes(tok)) return true;
+  if (tok.replace(/s$/,'')===target.replace(/s$/,'')) return true;
+  if (target.length>=3 && skel(tok) && skel(tok)===skel(target)) return true;
+  return target.length>=4 && sim(target,tok) >= .75;
+}
+// Which words of the sentence appear anywhere in what the phone heard
+function matchWords(ws, heardTexts){
+  const pool = new Set();
+  for (const h of heardTexts){
+    const toks = norm(h).split(' ').filter(Boolean);
+    toks.forEach((t,i) => { pool.add(t); if (toks[i+1]) pool.add(t+toks[i+1]); });   // "sand which" → "sandwhich"
+    const full = norm(h); if (full) pool.add(full);
+  }
+  const toks = [...pool];
+  return ws.map(w => !w.k || toks.some(t => wordOk(w.k, t)));
+}
+function scoreOf(ws, hits){
+  let tot=0, got=0, strongMissing=false;
+  ws.forEach((w,i) => { const wt = SOFT.has(w.k) ? .5 : 1; tot += wt; if (hits[i]) got += wt; else if (wt===1) strongMissing = true; });
+  let sc = Math.round(100*got/tot);
+  if (!strongMissing) sc = Math.max(sc, 92);          // every main word was read → that's a reading
+  return sc;
+}
+
+/* ---------- reading aloud with the word lit up ---------- */
+let readToken = 0;
+function stopReading(){ readToken++; try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(_){} document.querySelectorAll('.w.now').forEach(e=>e.classList.remove('now')); }
+function enVoice(){ try{ return speechSynthesis.getVoices().find(v=>v.lang && /^en[-_]US/i.test(v.lang)) || speechSynthesis.getVoices().find(v=>v.lang && v.lang.startsWith('en')); }catch(_){ return null; } }
+function readSentence(onDone){
+  if (cur) clearTimeout(cur.startT);
+  if (session){ cancelRec(); setRes(''); }
+  stopReading();
+  const tok = readToken, ws = cur.words, spans = () => document.querySelectorAll('#sent .w');
+  // character offset where each word starts, to follow the voice's word-boundary events
+  const starts = []; let pos = 0; ws.forEach(w => { starts.push(pos); pos += w.t.length + 1; });
+  let boundary = false, done = false, step = Math.round(400/SPEEDS[speed].r), i = 0, timer = null;
+  const light = n => spans().forEach((s,j) => s.classList.toggle('now', j===n));
+  const finish = () => { if (done) return; done = true; clearTimeout(timer); if (tok===readToken){ light(-1); setHear(true); onDone && onDone(); } };
+  const tick = () => { if (tok!==readToken || boundary || done) return; light(i); if (++i < ws.length) timer = setTimeout(tick, step); };
+  setHear(false);
+  if (!window.speechSynthesis){ tick(); setTimeout(finish, ws.length*step+300); return; }
+  try{
+    const u = new SpeechSynthesisUtterance(cur.item.en.replace(/!/g,'! '));
+    u.lang = 'en-US'; u.rate = SPEEDS[speed].r; const v = enVoice(); if (v) u.voice = v;
+    u.onstart = () => { if (!boundary) tick(); };
+    u.onboundary = e => { if (tok!==readToken || e.name && e.name!=='word') return; boundary = true; clearTimeout(timer);
+      let n = 0; starts.forEach((s,j) => { if (e.charIndex >= s) n = j; }); light(n); };
+    u.onend = finish; u.onerror = finish;
+    speechSynthesis.speak(u);
+    setTimeout(() => { if (!boundary && i===0) tick(); }, 500);       // voice never said it started
+    setTimeout(finish, (ws.length*900 + 2500)/Math.min(1, SPEEDS[speed].r/.75));                         // voice never said it ended
+  }catch(_){ finish(); }
+}
+function setHear(on){ const b = $('hear'); if (b) b.disabled = !on; }
+
+/* ---------- microphone ---------- */
+function micHelp(reason){
+  const ask = `${KID()}, ${G('תבקש','תבקשי')} ממבוגר עזרה:`;
+  if (IN_APP) return `<p class="note"><b>${ask}</b> האפליקציה נפתחה בתוך וואטסאפ, ושם אין מיקרופון. לוחצים על ⋮ למעלה ובוחרים "פתח ב-Chrome"${IOS?' (או ב-Safari)':''}.</p>`;
+  if (LOCAL || !window.isSecureContext) return `<p class="note"><b>${ask}</b> האפליקציה נפתחה כקובץ, וכך הטלפון חוסם את המיקרופון. צריך לפתוח אותה מקישור שמתחיל ב-https://</p>`;
+  if (!SR) return `<p class="note"><b>${ask}</b> הדפדפן הזה לא מזהה דיבור. פותחים את הקישור ב-${IOS?'Safari':'Chrome'}.</p>`;
+  if (IOS) return `<p class="note"><b>${ask}</b><ol><li>הגדרות ← Safari ← מיקרופון ← "אפשר".</li><li>הגדרות ← כללי ← מקלדת ← להפעיל "הכתבה".</li><li>לרענן את הדף.</li></ol></p>`;
+  return `<p class="note"><b>${ask}</b><ol><li>סמל המנעול ליד הכתובת ← הרשאות ← מיקרופון ← "אפשר".</li><li>אם אין: הגדרות הטלפון ← אפליקציות ← Chrome ← הרשאות ← מיקרופון.</li><li>לרענן את הדף.</li></ol></p>`;
+}
+async function requestMic(){
+  if (BLOCKED) return {ok:false};
+  try{ if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ const st = await navigator.mediaDevices.getUserMedia({audio:true}); st.getTracks().forEach(t=>t.stop()); } return {ok:true}; }
+  catch(err){ return {ok:false, reason: err && err.name}; }
+}
+
+/* ---------- details screen (for the adult) ---------- */
+function setupScreen(fresh){
+  order = []; setProgress(); $('ttl').textContent = 'לפני שמתחילים';
+  const p = Object.assign({name:'', gender:null, phone:''}, fresh ? {} : (PROFILE||{}));
+  screen(`<h2 style="font-size:1.35rem;text-align:center">👋 3 פרטים קצרים למבוגר</h2>
+    <div class="fld"><label class="lbl" for="kname">1. שם התלמיד/ה</label>
+      <input id="kname" type="text" autocomplete="off" maxlength="20" value="${esc(p.name)}" placeholder="לדוגמה: דני"></div>
+    <div class="fld"><span class="lbl">2. ילד או ילדה?</span>
+      <div class="chips"><button type="button" class="chipb" id="gm" aria-pressed="${p.gender==='m'}">ילד</button><button type="button" class="chipb" id="gf" aria-pressed="${p.gender==='f'}">ילדה</button></div></div>
+    <div class="fld"><label class="lbl" for="phone">3. טלפון של הורה לקבלת דוח <small>(לא חובה)</small></label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" value="${esc(p.phone)}" placeholder="050-1234567"></div>
+    <p class="hint">בסוף כל תרגול אפשר לשלוח להורה דוח בוואטסאפ.</p>
+    <p class="err" id="err"></p>
+    <button class="btn big" id="save" style="align-self:center">שמירה והמשך ←</button>`);
+  const press = (on, off) => { $(on).setAttribute('aria-pressed','true'); $(off).setAttribute('aria-pressed','false'); $('err').textContent=''; };
+  $('gm').onclick = () => { p.gender='m'; press('gm','gf'); };
+  $('gf').onclick = () => { p.gender='f'; press('gf','gm'); };
+  ['kname','phone'].forEach(id => $(id).onkeydown = e => { if (e.key==='Enter') e.target.blur(); });
+  $('save').onclick = () => {
+    p.name = $('kname').value.trim().slice(0,20); p.phone = $('phone').value.trim();
+    const miss = [!p.name && 'שם', !p.gender && 'ילד/ילדה'].filter(Boolean);
+    if (miss.length){ $('err').textContent = 'חסר: ' + miss.join(', '); return; }
+    if (p.phone && !intlPhone(p.phone)){ $('err').textContent = 'מספר הטלפון לא נראה תקין. אפשר גם להשאיר ריק.'; return; }
+    saveProfile(p); startScreen();
+  };
+}
+
+/* ---------- extra spellings for the story words ---------- */
+Object.assign(ALIAS, {
+  four:['for','fore','floor'], for:['four','fore','4'], nine:['nein','nain','line'], years:['year','ears'], old:['ole','gold','hold'],
+  we:['wee','oui','v'], are:['r','our','or'], have:['half','of','has'], her:['hair','hurt','hare'], not:['knot','nut','no'],
+  can:['kan','cant','could','con'], see:['sea','c','si'], tom:['tam','tim','thom','tum'], mia:['me','mya','maya','mira','mea'],
+  sam:['some','sum','psalm','sem'], ben:['been','bin','band'], meets:['meet','meat','meats','mitts'], live:['leave','life','lives','liv'],
+  where:['wear','ware','were'], what:['want','watt'], name:['names','nam'], your:['you','yor','you\'re'], do:['due','to','two'],
+  school:['skool','cool'], apple:['apples','appl'], an:['and','in','a'], and:['an','end','in'], i:['eye','hi','aye'],
+  family:['families','familia'], sandwich:['sandwiches','sandwhich','sanwich','samwich','sand which'], ball:['bowl','bol','bull','fall'],
+  boy:['boi','buoy','by'], mad:['mud','matt','mat','made'], sad:['said','set','sat'], egg:['ag','eck','eggs','ack'],
+  dog:['dug','dock','doug','dogs'], box:['books','bucks','fox','backs'], hen:['hand','hun','ham','hen\'s','when'],
+  teacher:['teachers','teach','teach her','teature'], tall:['tal','toll','towel','tell'], small:['smol','smell','small\'s'],
+  house:['horse','houses','how'], happy:['happi','hippie','hap'], friend:['friends','fred','friendly'], new:['knew','nu','now','you'],
+  big:['bake','pig','bag'], bag:['back','beg','bug','big'], cat:['kat','cut','kit','cats'], dan:['den','dawn','done','than'],
+  has:['his','haz','had','as'], is:['his','its'], in:['inn','and','an'], on:['an','own'], oh:['o','ohh','owe','oo'], no:['know','noh']
+});
+SOFT.add('to'); SOFT.add('do');
+const NUMW = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const norm0 = norm;
+norm = s => norm0(String(s||'').replace(/\b(\d{1,2})\b/g, (_,n) => ' '+(NUMW[+n]||n)+' '));
+
+function dots(){
+  let h=''; for(let i=0;i<MAX_TRIES;i++) h += `<span class="dot ${i<cur.tries?(cur.passed&&i===cur.tries-1?'win':'used'):''}"></span>`;
+  return `<div class="tries">ניסיונות: ${h}</div>`;
+}
+function paint(hits, final, sel='#sent .w', list=cur.words){
+  document.querySelectorAll(sel).forEach((s,i) => {
+    s.classList.remove('live','hit','miss','now');
+    if (final){ if (hits[i]) s.classList.add('hit'); else if (!SOFT.has(list[i].k)) s.classList.add('miss'); } else if (hits[i]) s.classList.add('live');
+  });
+}
+function clearPaint(sel='#sent .w'){ document.querySelectorAll(sel).forEach(s => s.classList.remove('live','hit','miss')); }
+function setRes(html, listening){ if ($('mid')){ $('mid').classList.toggle('compact', !!html && !listening); $('mid').classList.toggle('rec', !!listening); } if ($('res')) $('res').innerHTML = html; if ($('pr')) $('pr').hidden = !!html; }
+
+function startAttempt(){
+  if (!cur || cur.done || session || !$('ring')) return;
+  clearPaint();
+  setRes(`<p class="msg good">מקשיבים… ${G('תקרא','תקראי')} עכשיו 📖<br><small>${G('סיימת','סיימת')}? ${G('לחץ','לחצי')} על ⏹</small></p>`, true);
+  startRec('en-US',
+    ses => paint(matchWords(cur.words, ses.heard), false),
+    ses => ses.heard.length ? judge(ses.heard) : miss());
+}
+function judge(heard){
+  const hits = matchWords(cur.words, heard), score = scoreOf(cur.words, hits);
+  cur.tries++; cur.best = Math.max(cur.best, score);
+  paint(hits, true);
+  $('dots').innerHTML = dots();
+  const col = score>=PASS ? 'var(--leaf)' : score>=50 ? 'var(--sun)' : 'var(--berry)';
+  const view = `<div class="line"><span class="pct" style="color:${col}">${score}%</span><div class="meter"><i style="width:${score}%;background:${col}"></i></div></div>`;
+  const missed = cur.words.filter((w,i)=>!hits[i] && !SOFT.has(w.k)).map(w=>w.t.replace(/[.!?,"]/g,''));
+  if (score >= PASS){
+    cur.passed = true;
+    setRes(view + `<p class="msg good">${pick(CHEER_WIN())}</p>`);
+    finish();
+  } else if (cur.tries < MAX_TRIES){
+    const tip = missed.length ? `<br>${G('שים','שימי')} לב: <b dir="ltr" lang="en">${esc(missed.slice(0,2).join(', '))}</b>` : '';
+    const head = score>=50 ? `כמעט, ${KID()}! ✨` : `${G('בוא','בואי')} ננסה שוב, ${KID()}, לאט וברור 🙂`;
+    setRes(view + `<p class="msg warm">${head}${tip}</p>${readyRow()}`);
+  } else if (!cur.modelRead){
+    cur.modelRead = true;
+    setRes(view + `<p class="msg warm">${pick(CHEER_FAIL())}</p>`);
+    finish();
+    cur.readT = setTimeout(() => readSentence(), 400);
+  } else {
+    setRes(view + `<p class="msg warm">${G('תקשיב','תקשיבי')} 🔊 ו${G('נסה','נסי')} שוב, ${KID()} 🙂</p>`);
+    finish();
+  }
+}
+function readyRow(){ return `<p class="hint">${G('מוכן','מוכנה')} לניסיון נוסף? ${G('לחץ','לחצי')} על המיקרופון 🎤</p>`; }
+function miss(){
+  if (cur.done) return;
+  cur.misses++;
+  if (cur.misses >= MAX_MISSES){ cur.glitch = true; setRes(`<p class="msg sorry">${SORRY()}</p>`); finish(); }
+  else setRes(`<p class="msg warm">לא הצלחתי לשמוע, ${KID()} 🙉 ${G('דבר','דברי')} קרוב לטלפון</p>${readyRow()}`);
+}
+function finish(){
+  cur.done = true; ringOff();
+  $('dots').innerHTML = dots(); setHear(true);
+  if ($('res') && !$('again2')) $('res').insertAdjacentHTML('beforeend', `<p class="hint" id="again2">רוצה לקרוא שוב? ${G('לחץ','לחצי')} על המיקרופון 🎤</p>`);
+}
+function againAttempt(){ if (!cur || session) return; cur.done = false; cur.misses = 0; setRes(''); startAttempt(); }
+
+/* ---------- the record button ---------- */
+const MIC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
+const STOP = `<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>`;
+let liveRec = null, session = null;
+function ringOn(){
+  const r = $('ring'); if (!r) return;
+  r.classList.add('live'); r.setAttribute('aria-label','לסיים את ההקלטה');
+  $('core').innerHTML = `${STOP}<span class="tap">סיום</span>`;
+}
+function ringOff(){
+  const r = $('ring'); if (r){ r.classList.remove('live'); r.setAttribute('aria-label','להתחיל להקליט'); }
+  if ($('core')) $('core').innerHTML = `${MIC}<span class="tap">${G('לחץ','לחצי')}</span>`;
+}
+function stopListening(){ cancelRec(); }
+
+/* ---------- recording engine ----------
+   Starts on a tap and keeps listening until the child taps again (safety stop after 3 minutes).
+   Phones end speech recognition by themselves after a pause, so it quietly restarts and keeps
+   everything heard so far. It also keeps the heard words in reading order and the time of the
+   first and last word, for the whole-story check and the reading time. */
+const MAX_REC_MS = 180000;
+function startRec(lang, onPartial, onDone){
+  stopReading();
+  const ses = {lang, heard:[], rounds:[], stopped:false, denied:false, t0:0, t1:0, tap0:Date.now(), onPartial, onDone, rec:null};
+  session = ses; ringOn(); setHear(false);
+  ses.capT = setTimeout(() => stopRec(), MAX_REC_MS);
+  const go = () => {
+    let rec;
+    try { if (BLOCKED || !micReady) throw 0; rec = new SR(); } catch(_) { finishRec(ses); return; }
+    rec.lang = lang; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 5;
+    const round = {finals:[], interim:''}; ses.rounds.push(round);
+    ses.rec = rec; liveRec = rec;
+    rec.onresult = ev => {
+      if (session!==ses) return;
+      const now = Date.now(); if (!ses.t0) ses.t0 = now; ses.t1 = now;
+      round.finals = []; let inter = [];
+      for (let i=0;i<ev.results.length;i++){
+        const r = ev.results[i];
+        for (let j=0;j<r.length;j++){ const t = r[j].transcript; if (t && t.trim()) ses.heard.push(t); }
+        const best = r[0] && r[0].transcript || '';
+        (r.isFinal ? round.finals : inter).push(best);
+      }
+      round.interim = inter.join(' ');
+      ses.onPartial && ses.onPartial(ses);
+    };
+    rec.onerror = ev => { if (['not-allowed','service-not-allowed','audio-capture'].includes(ev.error)) ses.denied = true; };
+    rec.onend = () => {
+      rec._ended = true;
+      if (session!==ses) return;
+      if (!ses.stopped && !ses.denied){ setTimeout(() => { if (session===ses && !ses.stopped) go(); }, 150); return; }
+      finishRec(ses);
+    };
+    try { rec.start(); } catch(_) { finishRec(ses); }
+  };
+  go();
+}
+// everything heard, in the order it was read
+const sequence = ses => ses.rounds.flatMap(r => r.finals.concat(r.interim ? [r.interim] : []));
+function stopRec(){
+  const ses = session; if (!ses) return;
+  ses.stopped = true; ses.tapEnd = Date.now();
+  try { (ses.rec && !ses.rec._ended) ? ses.rec.stop() : finishRec(ses); } catch(_) { finishRec(ses); }
+  setTimeout(() => { if (session===ses) finishRec(ses); }, 1500);
+}
+function finishRec(ses){
+  if (session!==ses) return;
+  session = null; liveRec = null; clearTimeout(ses.capT); clearInterval(ses.clock);
+  ringOff(); setHear(true);
+  ses.onDone(ses);
+}
+function cancelRec(){
+  const ses = session; if (!ses) return;
+  session = null; liveRec = null; clearTimeout(ses.capT); clearInterval(ses.clock);
+  try { ses.rec && ses.rec.abort(); } catch(_) {}
+  ringOff(); setHear(true);
+}
+
+function setProgress(){ $('count').textContent=''; $('bar').style.width='0'; }
+/* ---------- extra spellings the phone may write for the exam words ---------- */
+Object.assign(ALIAS, {
+  nose:['knows','noes','nos','no s'], mouth:['mouse','mouf','mouths'], eyes:['ice','eye','is','ayes'], ears:['years','ear','here s','yours'],
+  basketball:['basket ball','basketballs'], football:['foot ball','footballs'], father:['farther','fodder','fathers'],
+  mother:['mutter','mothers','moth'], pool:['pull','paul','pole','poor'], cold:['called','gold','code','coat'], warm:['worm','warn','wham'],
+  sunny:['sonny','sunday','sun'], snowy:['snow','snowie','snowing'], weather:['whether','feather','wetter'], funny:['fanny','phony','money','fun'],
+  eat:['it','each','eight','eats'], play:['plays','pray','plate'], read:['red','reed','reads'], come:['calm','gum','comes'],
+  okay:['ok','o k','k'], near:['nir','neer','here','nearer'], children:['childrens','child','children s'], who:['hoo','how','whom','hu'],
+  pants:['pens','punts','paints','pant'], shirt:['short','sure','shirts'], dress:['dresses','drass','dres'], boots:['boot','boats','bots','boobs'],
+  coat:['code','goat','court','coats'], socks:['sucks','sox','sock','sacks'], good:['could','goods'], you:['u','ya','yo'],
+  cant:['can t','cannot','kent','can'], want:['wants','what','won'], dont:['don t','done','do not'], sleep:['slip','sleeps','sleepy'],
+  run:['ran','one','fun','runs'], brother:['brothers','bother'], has:['his','haz','had','as']
+});
+
+/* ---------- small helpers ---------- */
+function speak(text, rate){
+  try{
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = rate || SPEEDS[speed].r; const v = enVoice(); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(_){}
+}
+const sample = (a, n) => shuffled(a).slice(0, n);
+const enSpan = t => `<span dir="ltr" lang="en">${esc(t)}</span>`;
+const hearBtn = (id, label='🔊') => `<button class="tool" id="${id}">${label}</button>`;
+// 💡 shows the Hebrew translation under the sentence; a right answer shows it by itself
+const trBtn = () => `<button class="tool" id="trb">💡 עברית</button>`;
+const heLine = he => `<p class="he" id="heT" hidden>${esc(he)}</p>`;
+function bindTr(){ if ($('trb')) $('trb').onclick = () => { $('heT').hidden = !$('heT').hidden; }; }
+function showHe(){ if ($('heT')) $('heT').hidden = false; }
+function describeHe(p){ return [PEOPLE_HE[p.who.k], `${p.who.pr==='He' ? 'יש לו' : 'יש לה'} ${ITEM_HE[p.top.k]} ו${ITEM_HE[p.feet.k]}.`, ITEM_HE[p.sky.k]].join(' '); }
+
+/* ---------- the activities ---------- */
+const ACTS = [
+  {id:'listen', icon:'🎧', he:'שמיעה',            sub:'שומעים ובוחרים',  make:() => mkListen(10)},
+  {id:'bank',   icon:'🔤', he:'מחסן מילים',       sub:'מילה ופירוש',     make:() => mkBank(3)},
+  {id:'w2he',   icon:'💡', he:'מה הפירוש?',       sub:'אנגלית ← עברית',  make:() => mkW2He(10)},
+  {id:'he2w',   icon:'🔁', he:'איך אומרים?',      sub:'עברית ← אנגלית',  make:() => mkHe2W(10)},
+  {id:'pic',    icon:'🖼️', he:'תמונה ומילה',      sub:'מה בתמונה?',      make:() => mkPic(10)},
+  {id:'sort',   icon:'🗂️', he:'מיון לנושאים',     sub:'לפי נושאים',      make:() => mkSort(14)},
+  {id:'say',    icon:'🎤', he:'קריאה בקול',       sub:'עם מיקרופון',     say:true}
+];
+let BEST = {};
+try{ BEST = JSON.parse(localStorage.getItem('examBest3')||'{}') || {}; }catch(_){}
+function saveBest(id, pct){ if (!(id in BEST) || pct > BEST[id]){ BEST[id] = pct; try{ localStorage.setItem('examBest3', JSON.stringify(BEST)); }catch(_){} } }
+
+
+
+/* ---------- help log: which hints were used, on what, and where he hesitated ---------- */
+let HELP = {};
+try{ HELP = JSON.parse(localStorage.getItem('examHelp3')||'{}') || {}; }catch(_){}
+function saveHelp(){ try{ localStorage.setItem('examHelp3', JSON.stringify(HELP)); }catch(_){} }
+let SES = {tr:[], hear:[], slow:[], ps:[], rt:[], fw:[]};
+const FAST_MS = 3000;   // an answer faster than this counts as quick          // this round set
+const HESITATE_MS = 15000;                            // longer than this before a right answer = hesitation
+function curKey(){
+  if (R && R.rounds && R.rounds[R.i]) return R.rounds[R.i].key;
+  if (typeof cur !== 'undefined' && cur && cur.item) return cur.item.en;
+  return null;
+}
+function logHelp(kind, key){
+  key = key || curKey(); if (!key) return;
+  const h = HELP[key] = HELP[key] || {tr:0, hear:0, slow:0, ps:0};
+  h[kind] = (h[kind]||0) + 1; h.last = new Date().toISOString().slice(0,10); saveHelp();
+  if (!SES[kind].includes(key)) SES[kind].push(key);
+  if (R && R.rounds && R.rounds[R.i]){ const r = R.rounds[R.i]; r.help = r.help || {}; r.help[kind] = (r.help[kind]||0) + 1; }
+}
+// every hint button is counted the moment it is tapped (before its own handler runs)
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button'); if (!b) return;
+  if (b.id==='trb' && $('heT') && $('heT').hidden) logHelp('tr');
+  else if (b.id==='tr' && $('he') && $('he').hidden) logHelp('tr');
+  else if (b.id==='psTr' && /תרגום/.test(b.textContent)) logHelp('ps');
+  else if (b.id==='ear' || b.id==='hear' || b.id==='slow') logHelp('hear');
+}, true);
+const short = k => k.length > 38 ? k.slice(0, 36) + '…' : k;
+function topHelped(n){
+  return Object.entries(HELP).map(([k,h]) => [k, (h.tr||0)*2 + (h.ps||0)*2 + (h.slow||0)*2 + (h.hear||0)])
+    .filter(x => x[1] >= 2).sort((a,b) => b[1]-a[1]).slice(0, n).map(x => short(x[0]));
+}
+
+/* ---------- words that need strengthening: about 40% of every round set ---------- */
+let WEAK = null;
+try{ WEAK = JSON.parse(localStorage.getItem('examWeak3')||'null'); }catch(_){}
+if (!WEAK) WEAK = {'boots':3, 'warm':3};
+function saveWeak(){ try{ localStorage.setItem('examWeak3', JSON.stringify(WEAK)); }catch(_){} }
+const toks = t => String(t||'').toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function weakOf(text){ const tk = toks(text); return Object.keys(WEAK).filter(k => WEAK[k]>0 && (k===text || (!k.includes(' ') && tk.includes(k.toLowerCase())))); }
+const isWeak = text => weakOf(text).length > 0;
+function markMiss(key){ WEAK[key] = Math.min(6, (WEAK[key]||0) + 2); saveWeak(); }
+function markHelped(key){ WEAK[key] = Math.min(6, (WEAK[key]||0) + 1); saveWeak(); }
+function markRight(key){ let ch=false; weakOf(key).forEach(k => { WEAK[k]--; if (WEAK[k]<=0) delete WEAK[k]; ch=true; }); if (ch) saveWeak(); }
+const WEAK_SHARE = .4;
+// take n items, about 40% of them with a word that needs strengthening
+function wsample(list, n, txt){
+  const weak = shuffled(list.filter(x => isWeak(txt(x)))), rest = shuffled(list.filter(x => !isWeak(txt(x))));
+  const k = Math.min(weak.length, Math.round(n*WEAK_SHARE));
+  return shuffled(weak.slice(0,k).concat(rest.slice(0, n-k)));
+}
+
+/* ---------- round makers ---------- */
+function mkListen(n, list){
+  return (list || wsample(VOCAB, n, w=>w.en)).map(w => {
+    const same = VOCAB.filter(v => v!==w && (w.snd ? v.snd===w.snd : (v.cat && v.cat===w.cat)));
+    const rest = VOCAB.filter(v => v!==w && !same.includes(v));
+    const others = sample(same, 2).concat(sample(rest, 4)).slice(0, 4);
+    return {type:'listen', key:w.en, w, opts: shuffled([w, ...others])};
+  });
+}
+function mkBank(sets){
+  const pool = wsample(VOCAB, sets*6, w=>w.en), out = [];
+  for (let i=0;i<sets;i++) out.push({type:'bank', key:'bank'+i, items: pool.slice(i*6, i*6+6), pts:6});
+  return out;
+}
+function mkSort(n){ return wsample(VOCAB.filter(v=>v.cat), n, w=>w.en).map(w => ({type:'sort', key:w.en, w})); }
+function mkYesNo(n, list){ return (list || wsample(YESNO, n, y=>y.en)).map(y => ({type:'yesno', key:y.en, y})); }
+function mkPick(n, list){ return (list || wsample(PICK, n, p=>p.en)).map(p => ({type:'pick', key:p.en, p, opts: shuffled(p.pics.map((pic,i)=>({pic, ok:i===0})))})); }
+// a random person: who, top, feet, weather (a dress only for a girl or mother)
+function randPerson(){
+  const who = pick(PEOPLE);
+  const tops = TOPS.filter(t => t.k!=='dress' || who.pr==='She');
+  const feet = isWeak('boots') && Math.random()<WEAK_SHARE ? FEET[0] : pick(FEET);
+  const sky = isWeak('warm') && Math.random()<WEAK_SHARE ? SKY[2] : pick(SKY);
+  return {who, top:pick(tops), feet, sky};
+}
+const sameP = (a,b) => a.who===b.who && a.top===b.top && a.feet===b.feet && a.sky===b.sky;
+function describe(p){ return [p.who.intro, `${p.who.pr} has ${p.top.a} and ${p.feet.a}.`, p.sky.s]; }
+// distractors differ from the right person in one or two details, so the child has to read every sentence
+function nearPerson(p){
+  for (let t=0;t<40;t++){
+    const q = Object.assign({}, p), keys = sample(['who','top','feet','sky'], 1);
+    keys.forEach(k => {
+      if (k==='who') q.who = pick(PEOPLE.filter(x=>x!==p.who && (q.top.k!=='dress' || x.pr==='She')));
+      if (k==='top') q.top = pick(TOPS.filter(x=>x!==p.top && (x.k!=='dress' || q.who.pr==='She')));
+      if (k==='feet') q.feet = FEET.find(x=>x!==p.feet);
+      if (k==='sky') q.sky = pick(SKY.filter(x=>x!==p.sky));
+    });
+    if (!sameP(q,p) && q.who) return q;
+  }
+  return randPerson();
+}
+function mkDesc(n){
+  const mons = Math.ceil(n/2);
+  return shuffled(mkMon(mons).concat(mkPeople(n-mons)));
+}
+/* monsters: a random one, a sentence about two of its features, and two that differ in one of them */
+function randMon(){
+  const c = Object.keys(MCOL);
+  return {n:pick([1,2,3]), ec:pick(['gray','blue','black','brown','yellow','red']), nc:pick(c), big:Math.random()<.5, mc:pick(c),
+          body:pick(['#9be37a','#f7a6c9','#8fd3f4','#ffd27a','#c7a8f2'])};
+}
+const NUM = ['','one','two','three'], NUMHE = ['','','שתי','שלוש'];
+const monEyes = m => m.n===1 ? `one ${m.ec} eye` : `${NUM[m.n]} ${m.ec} eyes`;
+const monEyesHe = m => m.n===1 ? `עין ${MCOL[m.ec].f} אחת` : `${NUMHE[m.n]} עיניים ${MCOL[m.ec].fp}`;
+function mkMon(n){
+  const names = shuffled(MON_NAMES);
+  return Array.from({length:n}, (_,i) => {
+    const m = randMon(), [name, nameHe] = names[i % names.length];
+    const kind = 'all';
+    let en, he, keys;
+    if (kind==='eyes+nose'){ en = `${name} has a ${m.nc} nose and ${monEyes(m)}.`; he = `ל${nameHe} יש אף ${MCOL[m.nc].m} ו${monEyesHe(m)}.`; keys=['eyes','nose']; }
+    else if (kind==='mouth'){ en = `${name} has a ${m.big?'big':'small'} mouth. It's ${m.mc}.`; he = `ל${nameHe} יש פה ${m.big?'גדול':'קטן'}. הוא ${MCOL[m.mc].m}.`; keys=['size','mouth']; }
+    else if (kind==='eyes+mouth'){ en = `${name} has ${monEyes(m)}. It has a ${m.big?'big':'small'} ${m.mc} mouth.`; he = `ל${nameHe} יש ${monEyesHe(m)}. יש לו פה ${m.big?'גדול':'קטן'} ${MCOL[m.mc].m}.`; keys=['eyes','size','mouth']; }
+    else if (kind==='all'){ en = `${name} has ${monEyes(m)}, a ${m.nc} nose and a ${m.big?'big':'small'} ${m.mc} mouth.`; he = `ל${nameHe} יש ${monEyesHe(m)}, אף ${MCOL[m.nc].m} ופה ${m.big?'גדול':'קטן'} ${MCOL[m.mc].m}.`; keys=['eyes','nose','size','mouth']; }
+    else { en = `${name} has a ${m.nc} nose and a ${m.big?'big':'small'} mouth.`; he = `ל${nameHe} יש אף ${MCOL[m.nc].m} ופה ${m.big?'גדול':'קטן'}.`; keys=['nose','size']; }
+    const wrong = key => { const x = {...m}; const c = Object.keys(MCOL);
+      if (key==='eyes'){ if (Math.random()<.5) x.n = pick([1,2,3].filter(k=>k!==m.n)); else x.ec = pick(c.filter(k=>k!==m.ec)); }
+      if (key==='nose') x.nc = pick(c.filter(k=>k!==m.nc));
+      if (key==='size') x.big = !m.big;
+      if (key==='mouth') x.mc = pick(c.filter(k=>k!==m.mc));
+      x.body = pick(['#9be37a','#f7a6c9','#8fd3f4','#ffd27a','#c7a8f2']); return x; };
+    const k1 = pick(keys), k2 = pick(keys.filter(k=>k!==k1));
+    return {type:'mon', key:en, en, he, opts: shuffled([{m, ok:true}, {m:wrong(k1)}, {m:wrong(k2)}])};
+  });
+}
+function monSVG(m){
+  const xs = m.n===1 ? [50] : m.n===2 ? [36,64] : [28,50,72];
+  const eyes = xs.map(x => `<line x1="${x}" y1="30" x2="${x}" y2="16" stroke="#333" stroke-width="2.5"/><circle cx="${x}" cy="14" r="9" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="${x}" cy="14" r="5" fill="${MCOL[m.ec].hex}"/>`).join('');
+  const mouth = m.big ? `<ellipse cx="50" cy="74" rx="22" ry="11" fill="${MCOL[m.mc].hex}" stroke="#333" stroke-width="2"/>`
+                      : `<ellipse cx="50" cy="74" rx="8" ry="5" fill="${MCOL[m.mc].hex}" stroke="#333" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><ellipse cx="50" cy="60" rx="38" ry="34" fill="${m.body}" stroke="#333" stroke-width="2"/>${eyes}<circle cx="50" cy="54" r="7" fill="${MCOL[m.nc].hex}" stroke="#333" stroke-width="2"/>${mouth}</svg>`;
+}
+function mkPeople(n){
+  return Array.from({length:n}, (_,i) => {
+    const p = randPerson(), a = nearPerson(p); let b = nearPerson(p);
+    for (let t=0; t<20 && (sameP(a,b) || sameP(b,p)); t++) b = nearPerson(p);
+    return {type:'desc', key:'desc'+i, p, opts: shuffled([{p, ok:true}, {p:a}, {p:b}])};
+  });
+}
+function mkBuild(n){ return Array.from({length:n}, (_,i) => ({type:'build', key:'build'+i, p: randPerson()})); }
+function mkReading(which){
+  const list = which===undefined ? PASSAGES : [PASSAGES[which]];
+  const qs = list.flatMap((ps,pi) => ps.qs.map((q,qi) => ({type:'reading', key:`${ps.title}: ${q.q}`, ps, q, qi, opts: shuffled(q.a.map((t,i)=>({t, ok:i===0})))})));
+  return qs.concat(mkMean(which===undefined ? 5 : 2), mkGap(which===undefined ? 6 : 3));
+}
+// what does the sentence mean? (Word Time / "Write yes or no" sentences)
+function mkGap(n, list){ return (list || wsample(GAPS, n, g=>g.s+' '+g.a[0])).map(g => ({type:'gap', key:g.s.replace('___', g.a[0]), g, opts: shuffled(g.a.map((t,i)=>({t, ok:i===0})))})); }
+function mkMean(n, list){ return (list || wsample(MEAN, n, m=>m.en)).map(s => ({type:'mean', key:s.en, s, opts: shuffled(s.he.map((t,i)=>({t, ok:i===0})))})); }
+// the sample test: a little of every part, in the test's order
+const others = (w, n) => { const same = VOCAB.filter(v => v!==w && v.cat && v.cat===w.cat), rest = VOCAB.filter(v => v!==w && !same.includes(v));
+  return sample(same, 1).concat(sample(rest, n)).slice(0, n); };
+function mkW2He(n, list){ return (list || wsample(VOCAB, n, w=>w.en)).map(w => ({type:'mean', key:w.en, w, s:{en:w.en, q:'💡 מה פירוש המילה?'},
+  opts: shuffled([{t:w.he, ok:true}, ...others(w,3).map(o=>({t:o.he, ok:false}))])})); }
+function mkHe2W(n, list){ return (list || wsample(VOCAB, n, w=>w.en)).map(w => ({type:'choose', key:w.en, w, q:`<span class="word1">${esc(w.he)}</span>`, ask:'🔁 איך אומרים באנגלית?',
+  opts: shuffled([w, ...others(w,3)])})); }
+function mkPic(n, list){ const P = VOCAB.filter(w => !/^I |who|has|near|okay/.test(w.en));
+  return (list || wsample(P, n, w=>w.en)).map(w => ({type:'choose', key:w.en, w, pic:true, q:`<span class="picbig">${w.pic}</span>`, ask:'🖼️ איזו מילה מתאימה לתמונה?',
+  opts: shuffled([w, ...others(w,3).filter(o=>o.pic!==w.pic)].slice(0,4))})); }
+function mkExam(){
+  return [...mkListen(4), ...mkBank(1), ...mkW2He(4), ...mkHe2W(4), ...mkPic(3), ...mkSort(4)];
+}
+
+/* ---------- start screen: activities ---------- */
+function startScreen(){
+  if (!PROFILE || !PROFILE.name || !PROFILE.gender){ setupScreen(); return; }
+  stopReading(); stopListening(true);
+  order = []; $('count').textContent = ''; $('bar').style.width = '0';
+  $('ttl').textContent = `המבחן של ${KID()}`;
+  screen(`<h2 style="font-size:1.3rem;text-align:center">📚 אוצר המילים, ${esc(KID())}!</h2>
+    <div class="acts">${ACTS.map((a,i) => `<button class="act" data-i="${i}"><span class="ai">${a.icon}</span><span class="at">${a.he}</span>
+      <span class="as">${a.id in BEST ? `⭐ ${BEST[a.id]}%` : esc(a.sub)}</span></button>`).join('')}</div>
+    <button class="btn blue big" id="goExam">🏆 מבחן מילים${'exam' in BEST ? ` <small>· ⭐ ${BEST.exam}%</small>` : ''}</button>
+    <div class="row" style="flex-wrap:nowrap;justify-content:center">${weakCount() ? `<button class="btn ghost sm" id="goWeak">🎯 לחזק (${weakCount()})</button>` : ''}
+    <button class="btn ghost sm" id="edit">👤 לא ${esc(KID())}? שינוי</button></div>`);
+  $('edit').onclick = () => setupScreen(true);
+  app.querySelectorAll('.act').forEach(b => b.onclick = () => {
+    const a = ACTS[+b.dataset.i];
+    if (a.say) sayStart(); else run(a, a.make());
+  });
+  if ($('goWeak')) $('goWeak').onclick = startWeak;
+  $('goExam').onclick = () => run({id:'exam', icon:'🏆', he:'מבחן מילים'}, mkExam());
+}
+
+/* ---------- the runner: one round per screen, first try counts ---------- */
+let R = null;   // {act, rounds, i, got, total, misses}
+function run(act, rounds){
+  stopReading();
+  SES = {tr:[], hear:[], slow:[], ps:[], rt:[], fw:[]};
+  R = {act, rounds, i:0, got:0, total: rounds.reduce((s,r)=>s+(r.pts||1),0), misses:[]};
+  $('ttl').textContent = `${act.icon} ${act.he}`;
+  showRound();
+}
+function showRound(){
+  clearTimeout(R.timer); stopReading();
+  const r = R.rounds[R.i];
+  $('count').textContent = `${R.i+1} מתוך ${R.rounds.length}`;
+  $('bar').style.width = (R.i/R.rounds.length*100)+'%';
+  r.first = null; r.t0 = Date.now(); r.help = {};
+  RENDER[r.type](r);
+  bindTr();
+  if ($('home')) $('home').onclick = startScreen;
+}
+const footer = () => `<div class="fb" id="fb"></div><div class="foot" id="foot"><button class="btn ghost sm" id="home">→ לתפריט</button><span></span></div>`;
+// record the first try, show feedback; on a right answer move on
+function answer(r, ok, rightText){
+  if (r.first === null && r.t0){ const ms = Date.now() - r.t0; SES.rt.push({ok, ms}); if (ms < FAST_MS && !ok) SES.fw.push(r.key); }
+  if (r.first === null){ r.first = ok; if (ok){ R.got += 1;
+      const helped = r.help && (r.help.tr || r.help.ps), slow = Date.now() - r.t0 > HESITATE_MS;
+      if (slow) logHelp('slow', r.key);
+      if (['mon','desc','build'].includes(r.type)) {}
+      else if (helped || slow) markHelped(r.key); else markRight(r.key); } else { R.misses.push(r.key); if (!['mon','desc','build'].includes(r.type)) markMiss(r.key); } }
+  if (ok){
+    showHe();
+    $('fb').innerHTML = `<p class="msg good">${r.first ? pick([`נכון ${KID()}! 🎉`,`מצוין! ⭐`,`כל הכבוד! 👏`,`בדיוק! 🏆`]) : `נכון! הפעם הצלחת 👍`}${rightText ? `<br><small>${rightText}</small>` : ''}</p>`;
+    nextBtn(true);
+  } else {
+    $('fb').innerHTML = `<p class="msg warm">לא בדיוק, ${KID()}. ${G('נסה','נסי')} שוב 🙂</p>`;
+  }
+}
+function nextBtn(auto){
+  const last = R.i === R.rounds.length-1;
+  $('foot').innerHTML = `<button class="btn ghost sm" id="home">→ לתפריט</button><button class="btn big" id="next">${last ? 'לסיכום 🏁' : 'הבא ←'}</button>`;
+  $('home').onclick = startScreen;
+  $('next').onclick = goNext;
+  if (auto){ clearTimeout(R.timer); R.timer = setTimeout(() => { if ($('next')) goNext(); }, 1700); }
+}
+function goNext(){ clearTimeout(R.timer); R.i++; R.i < R.rounds.length ? showRound() : summary(); }
+
+/* ---------- how each kind of round looks ---------- */
+const RENDER = {
+  choose(r){
+    screen(`<p class="prompt">${r.ask}</p>
+      <div class="center1">${r.q}${r.pic ? trBtn() : hearBtn('hear','💡 רמז')}</div>
+      ${r.pic ? heLine(r.w.he) : ''}
+      <div class="opts" dir="ltr">${r.opts.map((o,i)=>`<button class="opt en" data-i="${i}" lang="en">${esc(o.en)}</button>`).join('')}</div>
+      ${footer()}`);
+    if ($('hear')) $('hear').onclick = () => speak(r.w.en, .6);
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const o = r.opts[+b.dataset.i], ok = o === r.w;
+      speak(o.en);
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok) app.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      answer(r, ok, ok ? `${r.w.pic} ${enSpan(r.w.en)} = ${esc(r.w.he)}` : '');
+    });
+  },
+  // 1. listening: hear a word, pick it
+  listen(r){
+    screen(`<p class="prompt">🎧 ${G('תקשיב','תקשיבי')} ו${G('בחר','בחרי')} את המילה ששמעת</p>
+      <div class="center1"><button class="bigear" id="ear">🔊</button><button class="tool" id="slow">🐢 לאט</button></div>
+      <div class="opts five hideHe" id="lopts" dir="ltr">${r.opts.map((o,i)=>`<button class="opt en" data-i="${i}" lang="en">${esc(o.en)}<small class="ohe" dir="rtl" lang="he">${esc(o.he)}</small></button>`).join('')}</div>
+      ${footer()}`);
+    const say = rate => speak(r.w.en, rate);
+    $('ear').onclick = () => say(); $('slow').onclick = () => say(.5);
+    setTimeout(say, 300);
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const ok = r.opts[+b.dataset.i] === r.w;
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok){ app.querySelectorAll('.opt').forEach(x=>x.disabled=true); $('lopts').classList.remove('hideHe'); }
+      answer(r, ok, ok ? `${r.w.pic} ${enSpan(r.w.en)} = ${esc(r.w.he)}` : '');
+    });
+  },
+  // 2. word bank: match 5 English words to 5 Hebrew meanings
+  bank(r){
+    const he = shuffled(r.items);
+    screen(`<p class="prompt">🔤 ${G('לחץ','לחצי')} על מילה באנגלית ואז על הפירוש שלה</p>
+      <div class="bank">
+        <div class="col" dir="ltr">${r.items.map((w,i)=>`<button class="chip en" data-en="${i}" lang="en">${esc(w.en)}</button>`).join('')}</div>
+        <div class="col">${he.map(w=>`<button class="chip" data-he="${r.items.indexOf(w)}">${esc(w.he)}</button>`).join('')}</div>
+      </div>
+      ${footer()}`);
+    let sel = null, done = 0, gotHere = 0; const tried = new Set();
+    app.querySelectorAll('[data-en]').forEach(b => b.onclick = () => {
+      app.querySelectorAll('[data-en]').forEach(x=>x.classList.remove('sel'));
+      sel = +b.dataset.en; b.classList.add('sel'); speak(r.items[sel].en);
+    });
+    app.querySelectorAll('[data-he]').forEach(b => b.onclick = () => {
+      if (sel === null){ $('fb').innerHTML = `<p class="hint">קודם ${G('בחר','בחרי')} מילה באנגלית 👈</p>`; return; }
+      const enB = app.querySelector(`[data-en="${sel}"]`);
+      if (+b.dataset.he === sel){
+        [enB, b].forEach(x => { x.classList.remove('sel'); x.classList.add('right'); x.disabled = true; });
+        if (!tried.has(sel)) gotHere++;
+        done++; sel = null;
+        $('fb').innerHTML = `<p class="msg good">נכון! 👏</p>`;
+        if (done === r.items.length){
+          r.first = gotHere === r.items.length; R.got += gotHere;
+          r.items.forEach((w,i) => { if (tried.has(i)){ R.misses.push(w.en); markMiss(w.en); } else markRight(w.en); });
+          $('fb').innerHTML = `<p class="msg good">${gotHere===r.items.length ? `מושלם, ${KID()}! 🌟` : `סיימת! ${gotHere} מתוך ${r.items.length} בניסיון ראשון 👍`}</p>`;
+          nextBtn(false);
+        }
+      } else {
+        tried.add(sel); b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'), 400);
+        $('fb').innerHTML = `<p class="msg warm">לא מתאים. ${G('נסה','נסי')} פירוש אחר 🙂</p>`;
+      }
+    });
+  },
+  // 3. sorting by topic
+  sort(r){
+    screen(`<p class="prompt">🗂️ לאיזה נושא שייכת המילה?</p>
+      <div class="center1"><span class="word1" dir="ltr" lang="en">${esc(r.w.en)}</span>${hearBtn('ear')}${trBtn()}</div>
+      ${heLine(r.w.he)}
+      <div class="cats">${Object.entries(CATS).map(([k,c])=>`<button class="cat" data-k="${k}"><span>${c.icon}</span>${c.he}</button>`).join('')}</div>
+      ${footer()}`);
+    $('ear').onclick = () => speak(r.w.en);
+    app.querySelectorAll('.cat').forEach(b => b.onclick = () => {
+      const ok = b.dataset.k === r.w.cat;
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok) app.querySelectorAll('.cat').forEach(x=>x.disabled=true);
+      answer(r, ok, ok ? `${r.w.pic} ${enSpan(r.w.en)} = ${esc(r.w.he)} · ${CATS[r.w.cat].he}` : '');
+    });
+  },
+  // 4. picture + sentence: yes or no
+  yesno(r){
+    screen(`<p class="prompt">✅ המשפט מתאים לתמונה?</p>
+      <div class="picbig">${r.y.pic}</div>
+      <div class="center1"><span class="sent2" dir="ltr" lang="en">${esc(r.y.en)}</span>${hearBtn('ear')}${trBtn()}</div>
+      ${heLine(r.y.he)}
+      <div class="yn"><button class="opt" data-v="1">👍 Yes · כן</button><button class="opt" data-v="0">👎 No · לא</button></div>
+      ${footer()}`);
+    $('ear').onclick = () => speak(r.y.en);
+    app.querySelectorAll('.yn .opt').forEach(b => b.onclick = () => {
+      const ok = (b.dataset.v==='1') === r.y.ok;
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok) app.querySelectorAll('.yn .opt').forEach(x=>x.disabled=true);
+      if (ok) showHe();
+      answer(r, ok, ok ? (r.y.ok ? 'המשפט מתאים לתמונה' : 'המשפט לא מתאים לתמונה') : '');
+    });
+  },
+  // 5. sentence → picture
+  pick(r){
+    screen(`<p class="prompt">🖼️ ${G('בחר','בחרי')} את התמונה שמתאימה למשפט</p>
+      <div class="center1"><span class="sent2 ${r.p.lines?'talk':''}" dir="ltr" lang="en">${r.p.lines ? r.p.lines.map(esc).join('<br>') : esc(r.p.en)}</span>${hearBtn('ear')}${trBtn()}</div>
+      ${heLine(r.p.he)}
+      <div class="cards ${r.p.pics.length===2?'two':''}">${r.opts.map((o,i)=>`<button class="card" data-i="${i}">${o.pic}</button>`).join('')}</div>
+      ${footer()}`);
+    $('ear').onclick = () => speak(r.p.en);
+    app.querySelectorAll('.card').forEach(b => b.onclick = () => {
+      const ok = r.opts[+b.dataset.i].ok;
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok) app.querySelectorAll('.card').forEach(x=>x.disabled=true);
+      answer(r, ok);
+    });
+  },
+  // 6. description → which character
+  desc(r){
+    screen(`<p class="prompt">🧍 איזו דמות מתאימה לתיאור?</p>
+      <div class="descbox" dir="ltr" lang="en">${describe(r.p).map(esc).join(' ')} ${hearBtn('ear')} ${trBtn()}</div>
+      ${heLine(describeHe(r.p))}
+      <div class="cards">${r.opts.map((o,i)=>`<button class="card person" data-i="${i}">${personHTML(o.p)}</button>`).join('')}</div>
+      ${footer()}`);
+    $('ear').onclick = () => speak(describe(r.p).join(' '));
+    app.querySelectorAll('.card').forEach(b => b.onclick = () => {
+      const ok = !!r.opts[+b.dataset.i].ok;
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok) app.querySelectorAll('.card').forEach(x=>x.disabled=true);
+      answer(r, ok);
+    });
+  },
+  // 6b. monster description → which monster
+  mon(r){
+    screen(`<p class="prompt">👾 איזו מפלצת מתאימה לתיאור?</p>
+      <div class="descbox" dir="ltr" lang="en">${esc(r.en)} ${hearBtn('ear')} ${trBtn()}</div>
+      ${heLine(r.he)}
+      <div class="cards">${r.opts.map((o,i)=>`<button class="card mon" data-i="${i}">${monSVG(o.m)}</button>`).join('')}</div>
+      ${footer()}`);
+    $('ear').onclick = () => speak(r.en);
+    app.querySelectorAll('.card').forEach(b => b.onclick = () => {
+      const ok = !!r.opts[+b.dataset.i].ok;
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok) app.querySelectorAll('.card').forEach(x=>x.disabled=true);
+      answer(r, ok);
+    });
+  },
+  // 8b. what does the sentence mean?
+  mean(r){
+    screen(`<p class="prompt">${r.s.q || '📖 מה פירוש המשפט?'}</p>
+      <div class="center1"><span class="sent2" dir="ltr" lang="en">${esc(r.s.en)}</span>${hearBtn('ear')}</div>
+      <div class="opts one">${r.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.t)}</button>`).join('')}</div>
+      ${footer()}`);
+    $('ear').onclick = () => speak(r.s.en);
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const ok = r.opts[+b.dataset.i].ok;
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok) app.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      answer(r, ok);
+    });
+  },
+  // 8c. fill in the gap
+  gap(r){
+    const sent = esc(r.g.s).replace('___', '<span class="gapw" id="gw">____</span>');
+    screen(`<p class="prompt">✏️ איזו מילה חסרה?</p>
+      <div class="center1"><span class="sent2" dir="ltr" lang="en">${sent}</span>${trBtn()}</div>
+      ${heLine(r.g.he)}
+      <div class="opts" dir="ltr">${r.opts.map((o,i)=>`<button class="opt en" data-i="${i}" lang="en">${esc(o.t)}</button>`).join('')}</div>
+      ${footer()}`);
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const ok = r.opts[+b.dataset.i].ok;
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok){ app.querySelectorAll('.opt').forEach(x=>x.disabled=true); $('gw').textContent = r.g.a[0]; $('gw').classList.add('done'); speak(r.key); }
+      answer(r, ok);
+    });
+  },
+  // 7. build the character the sentences describe (instead of drawing it)
+  build(r){
+    const ch = {who:null, top:null, feet:null, sky:null};
+    const row = (key, list, label) => `<div class="brow"><span class="bl">${label}</span>${list.map((x,i)=>`<button class="pc" data-k="${key}" data-i="${i}">${x.e}</button>`).join('')}</div>`;
+    screen(`<p class="prompt">🎨 ${G('בנה','בני')} את הדמות לפי המשפטים</p>
+      <div class="buildwrap"><div class="descbox" dir="ltr" lang="en">${describe(r.p).map(esc).join(' ')} ${hearBtn('ear')} ${trBtn()}</div><div class="preview" id="pv"></div></div>
+      ${heLine(describeHe(r.p))}
+      <div class="rows">${row('who',PEOPLE,'מי?')}${row('top',TOPS,'לובש')}${row('feet',FEET,'ברגליים')}${row('sky',SKY,'מזג אוויר')}</div>
+      <div class="fb" id="fb"></div>
+      <div class="foot" id="foot"><button class="btn ghost sm" id="home">→ לתפריט</button><button class="btn" id="check" disabled>בדיקה ✔️</button></div>`);
+    const LISTS = {who:PEOPLE, top:TOPS, feet:FEET, sky:SKY};
+    const draw = () => { $('pv').innerHTML = `<span class="pvsky">${ch.sky ? ch.sky.e : ''}</span><span class="pvwho">${ch.who ? ch.who.e : '❔'}</span><span class="pvit">${ch.top ? ch.top.e : ''}${ch.feet ? ch.feet.e : ''}</span>`;
+      $('check').disabled = !(ch.who && ch.top && ch.feet && ch.sky); };
+    draw();
+    $('ear').onclick = () => speak(describe(r.p).join(' '));
+    app.querySelectorAll('.pc').forEach(b => b.onclick = () => {
+      const k = b.dataset.k; ch[k] = LISTS[k][+b.dataset.i];
+      app.querySelectorAll(`.pc[data-k="${k}"]`).forEach(x => x.classList.toggle('on', x===b));
+      app.querySelectorAll('.pc').forEach(x => x.classList.remove('wrong'));
+      draw();
+    });
+    $('check').onclick = () => {
+      const bad = Object.keys(ch).filter(k => ch[k] !== r.p[k]);
+      app.querySelectorAll('.pc.on').forEach(x => { if (bad.includes(x.dataset.k)) x.classList.add('wrong'); });
+      if (!bad.length){
+        app.querySelectorAll('.pc').forEach(x=>x.disabled=true); $('check').remove();
+        answer(r, true);
+      } else {
+        answer(r, false);
+        const names = {who:'מי זה', top:'הבגד', feet:'מה ברגליים', sky:'מזג האוויר'};
+        $('fb').innerHTML = `<p class="msg warm">כמעט! ${G('בדוק','בדקי')} שוב: ${bad.map(k=>names[k]).join(', ')} 🙂</p>`;
+      }
+    };
+  },
+  // 8. reading comprehension: the passage stays on top, one question at a time
+  reading(r){
+    screen(`<div class="passage" dir="ltr" lang="en"><b>${r.ps.icon} ${esc(r.ps.title)}</b> ${r.ps.text.map(esc).join(' ')}</div>
+      <div class="center1">${hearBtn('ear','🔊 להקשיב לקטע')}<button class="tool" id="psTr">💡 תרגום הקטע</button></div>
+      <div class="center1"><span class="sent2 q" dir="ltr" lang="en">${r.qi+1}. ${esc(r.q.q)}</span>${trBtn()}</div>
+      ${heLine(`${r.q.he} (${r.opts.map(o=>`${o.t} = ${ANS_HE[o.t]||''}`).join(' · ')})`)}
+      <div class="opts ${r.opts.length===2?'two':''}" dir="ltr">${r.opts.map((o,i)=>`<button class="opt en" data-i="${i}" lang="en">${esc(o.t)}</button>`).join('')}</div>
+      ${footer()}`);
+    $('ear').onclick = () => speak(r.ps.text.join(' '), .7);
+    // the passage switches between English and Hebrew
+    let heMode = false;
+    $('psTr').onclick = () => {
+      heMode = !heMode;
+      const box = app.querySelector('.passage');
+      box.dir = heMode ? 'rtl' : 'ltr'; box.lang = heMode ? 'he' : 'en';
+      box.innerHTML = `<b>${r.ps.icon} ${esc(r.ps.title)}</b> ${(heMode ? r.ps.he : r.ps.text).map(esc).join(' ')}`;
+      box.style.textAlign = heMode ? 'right' : 'left';
+      $('psTr').textContent = heMode ? '🔤 חזרה לאנגלית' : '💡 תרגום הקטע';
+    };
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const ok = r.opts[+b.dataset.i].ok;
+      b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
+      if (ok) app.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      answer(r, ok);
+    });
+  }
+};
+function personHTML(p){ return `<span class="pvsky">${p.sky.e}</span><span class="pvwho">${p.who.e}</span><span class="pvit">${p.top.e}${p.feet.e}</span>`; }
+
+/* ---------- summary + report ---------- */
+function reportCode(miss, pct){
+  const d = {v: 3, sc: pct, m: miss.map(short), t: SES.tr.map(short), p: SES.ps.length, s: SES.slow.map(short), h: SES.hear.length, top: topHelped(6),
+    n: SES.rt.length, a: SES.rt.length ? Math.round(SES.rt.reduce((x,y)=>x+y.ms,0)/SES.rt.length/100)/10 : 0,
+    fr: SES.rt.filter(x=>x.ok && x.ms<FAST_MS).length, fw: SES.fw.map(short)};
+  try{ return '#v3-' + btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/=+$/,''); }catch(_){ return ''; }
+}
+function cheerMsg(pct){
+  const k = KID();
+  const L = pct===100 ? [`💯 ${k}, אפס טעויות, ${G('אתה תותח','את תותחית')} על 🫵‼️`, `💯 מושלם ${k}, ${G('אתה מלך','את מלכה')} 👑‼️`]
+    : pct>=90 ? [`🏆 כל הכבוד ${k}, ${G('תותח אתה','תותחית את')} 🫵‼️`, `🌟 וואו ${k}, ${G('אתה כוכב אמיתי','את כוכבת אמיתית')} 🫵‼️`, `👑 ${G('מלך','מלכה')} ${k}, ככה עושים את זה 🫵‼️`]
+    : pct>=75 ? [`🔥 כל הכבוד ${k}, ${G('אתה בדרך להיות תותח','את בדרך להיות תותחית')} 🫵❗`, `💪 יפה מאוד ${k}, עוד קצת ${G('ואתה מלך','ואת מלכת')} המבחן 👑`, `⭐ ${k}, ${G('אתה משתפר','את משתפרת')} מסבב לסבב, כל הכבוד 🫵❗`]
+    : [`💪 כל הכבוד שהתאמנת ${k}, כל סבב עושה אותך ${G('חזק','חזקה')} יותר`, `🌱 ${k}, ${G('אתה לומד ומשתפר','את לומדת ומשתפרת')}, וזה מה שחשוב 🫵`, `🚀 יופי של מאמץ ${k}, עוד סבב אחד ${G('ואתה טס','ואת טסה')} קדימה`];
+  return pick(L);
+}
+function summary(){
+  $('bar').style.width = '100%'; $('count').textContent = 'סיום!';
+  const pct = Math.round(100*R.got/R.total);
+  saveBest(R.act.id, pct);
+  const miss = [...new Set(R.misses)];
+  const msg = cheerMsg(pct);
+  const cheer = msg;
+  const report = [`📝 דוח הכנה למבחן באנגלית – ${KID()}`, `📅 ${new Date().toLocaleDateString('he-IL')}`, `${R.act.icon} ${R.act.he}`,
+    `⭐ ${R.got} מתוך ${R.total} נכון בניסיון ראשון (${pct}%)`, cheer, '', reportCode(miss, pct), '', 'genulogic ©'].join('\n');
+  const num = PROFILE && intlPhone(PROFILE.phone);
+  screen(`<div class="faces">🏆</div>
+    <h2 style="font-size:1.4rem">${R.act.icon} ${R.act.he}: ${pct}%</h2>
+    <p class="hint">${R.got} מתוך ${R.total} נכון בניסיון הראשון</p>
+    <p class="msg good">${msg}</p>
+    ${miss.length ? `<p class="prompt">${G('בוא','בואי')} ניתן עוד חזרה 🤏 לחיזוק 💪💪</p><div class="list">${miss.map(m=>`<div lang="en">${esc(m)}</div>`).join('')}</div>` : ''}
+    <a class="btn wa" href="https://wa.me/${num||''}?text=${encodeURIComponent(report)}" target="_blank" rel="noopener">📲 ${num ? 'שליחת דוח להורה' : 'שיתוף הדוח בוואטסאפ'}</a>
+    <button class="btn blue" id="weak">🎯 עוד חזרה לחיזוק 💪${weakCount() ? ` <small>(${weakCount()})</small>` : ''}</button>
+    <div class="row"><button class="btn sm" id="again">🔁 עוד סיבוב</button><button class="btn ghost sm" id="home">לתפריט</button></div>`, 'center');
+  $('weak').onclick = startWeak;
+  $('home').onclick = startScreen;
+  $('again').onclick = () => { if (R.act.id==='weak') return startWeak(); const a = ACTS.find(x=>x.id===R.act.id); run(R.act, a ? a.make() : mkExam()); };
+}
+
+/* ---------- practice of what is less strong ---------- */
+const weakCount = () => Object.keys(WEAK).filter(k => WEAK[k]>0).length;
+function startWeak(){
+  const words = shuffled(VOCAB.filter(w => isWeak(w.en))).slice(0, 8);
+  const rounds = shuffled(words.map((w,i) => [mkListen(0,[w]), mkW2He(0,[w]), mkHe2W(0,[w])][i%3][0]));
+  const act = {id:'weak', icon:'🎯', he:'מה שפחות חזק'};
+  if (!rounds.length){
+    screen(`<div class="faces">🌟</div><h2 style="font-size:1.3rem">אין כרגע מילים שצריך לחזק!</h2>
+      <p class="hint">${G('המשך','המשיכי')} לתרגל, וכל טעות תיכנס לכאן.</p>
+      <button class="btn" id="home">לתפריט</button>`, 'center');
+    $('home').onclick = startScreen; return;
+  }
+  run(act, rounds);
+}
+
+/* ---------- reading aloud with the microphone (same as the reading app) ---------- */
+let story = null;
+function sayStart(){
+  const list = shuffled(VOCAB).map(v => ({en: v.en, he: v.he, pic: v.pic}));
+  story = {title:'קריאה בקול', lines:list};
+  R = null; results = []; mode = 'prac'; SES = {tr:[], hear:[], slow:[], ps:[], rt:[], fw:[]};
+  $('ttl').textContent = '🎤 קריאה בקול';
+  if (!micReady && !BLOCKED){
+    screen(`<p class="note info" style="margin:auto 0">קודם מאשרים מיקרופון: לוחצים על הכפתור, ובחלון שקופץ בוחרים "אפשר".</p>
+      <button class="btn big" id="allow" style="align-self:center">🎤 אישור מיקרופון</button>
+      <div id="micbox" class="result"></div>
+      <div class="foot"><button class="btn ghost sm" id="home">→ לתפריט</button><button class="btn ghost sm" id="skip">להמשיך בכל זאת</button></div>`, 'center');
+    $('home').onclick = startScreen; $('skip').onclick = () => showSay(0);
+    $('allow').onclick = async () => { $('allow').disabled = true; const r = await requestMic(); if (r.ok){ micReady = true; showSay(0); } else $('micbox').innerHTML = micHelp(r.reason); };
+    return;
+  }
+  showSay(0);
+}
+function showSay(i){
+  idx = i; order = story.lines;
+  if (cur) clearTimeout(cur.readT);
+  stopReading(); stopListening(true);
+  $('count').textContent = `${idx+1} מתוך ${order.length}`; $('bar').style.width = (idx/order.length*100)+'%';
+  const item = order[idx];
+  cur = {item, words: words(item.en), tries:0, misses:0, best:0, passed:false, glitch:false, done:false};
+  const last = idx === order.length-1;
+  screen(`<div class="sbox"><p class="pic" aria-hidden="true">${item.pic||''}</p>
+      <p class="sent" id="sent" lang="en">${cur.words.map(w=>`<span class="w">${esc(w.t)}</span>`).join(' ')}</p></div>
+    <div class="tools"><button class="tool" id="hear">🔊 להקשיב</button><button class="tool" id="tr">💡 מה זה אומר?</button></div>
+    <p class="he" id="he" hidden>${esc(item.he)}</p>
+    <div class="mid" id="mid">
+      <p class="prompt" id="pr">${G('לחץ','לחצי')} על המיקרופון ו${G('קרא','קראי')} בקול<br><small>כש${G('תסיים','תסיימי')}, ${G('לחץ','לחצי')} שוב</small></p>
+      <button class="ring" id="ring" aria-label="להתחיל להקליט">
+        <svg class="track" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" cx="50" cy="50" r="46"/></svg>
+        <span class="core" id="core"></span>
+      </button>
+      <div id="dots">${dots()}</div>
+      <div class="result" id="res"></div>
+    </div>
+    <div class="foot" id="foot"><button class="btn ghost sm" id="home">→ לתפריט</button><button class="btn" id="next">${last ? 'סיום 🏁' : 'הבא ←'}</button></div>`);
+  ringOff();
+  $('home').onclick = startScreen;
+  $('next').onclick = () => {
+    clearTimeout(cur.readT); stopReading(); stopListening(true);
+    results[idx] = {en:cur.item.en, score: cur.tries ? cur.best : null, passed:cur.passed};
+    if (!last) showSay(idx+1); else saySummary();
+  };
+  $('hear').onclick = () => readSentence();
+  $('tr').onclick = () => { $('he').hidden = !$('he').hidden; };
+  $('ring').onclick = () => { if (session){ stopRec(); return; } if (cur.done) againAttempt(); else { setRes(''); startAttempt(); } };
+}
+function saySummary(){
+  const tried = results.filter(r => r && r.score!==null), ok = tried.filter(r=>r.passed);
+  R = {act:ACTS.find(a=>a.id==='say'), got: ok.length, total: Math.max(1, tried.length), misses: tried.filter(r=>!r.passed).map(r=>r.en), rounds:[], i:0};
+  summary();
+  if ($('again')) $('again').onclick = sayStart;
+}
+
+try{ window.speechSynthesis && speechSynthesis.getVoices(); }catch(_){}
+startScreen();
+</script>
+
+</body>
+</html>
