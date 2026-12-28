@@ -257,6 +257,27 @@ main{flex:1;min-height:0;display:flex}
 .sent2.talk{font-size:1.05rem;line-height:1.35}
 .opts.one{grid-template-columns:1fr}
 .opts.one .opt{font-size:1.1rem;min-height:50px}
+/* fill the whole screen: content grows to the available space, everything scales on big screens */
+html{font-size:clamp(16px, min(2.5vh, 4.4vw), 26px)}
+body{font-size:1.125rem}
+.wrap{max-width:min(100%, 46rem)}
+.screen > .opts, .screen > .cats, .screen > .bank, .screen > .acts{flex:1 1 auto;min-height:0;grid-auto-rows:1fr;align-content:stretch}
+.bank .col{display:grid;grid-auto-rows:1fr}
+.opt, .cat, .chip{display:flex;align-items:center;justify-content:center;flex-direction:column;max-height:9rem}
+.opt{font-size:clamp(1.1rem, min(3.3vh, 6vw), 2.2rem)}
+.opts.one .opt{font-size:clamp(1.1rem, 2.8vh, 1.9rem)}
+.cat{font-size:clamp(1.1rem, 2.8vh, 1.8rem);flex-direction:row}
+.chip{font-size:clamp(1.1rem, 2.8vh, 1.8rem)}
+.act{justify-content:center}
+.act .ai{font-size:clamp(1.6rem, 4.5vh, 3rem)}
+.act .at{font-size:clamp(1rem, 2.4vh, 1.5rem)}
+.prompt{font-size:clamp(1.08rem, 2.6vh, 1.6rem)}
+.word1{font-size:clamp(2.2rem, min(8vh, 12vw), 5rem)}
+.sent2{font-size:clamp(1.4rem, min(4.4vh, 6.6vw), 2.8rem)}
+.picbig{font-size:clamp(3rem, min(12vh, 20vw), 8rem)}
+.yn .opt{min-height:clamp(52px, 9vh, 7rem)}
+.btn.big{font-size:clamp(1.1rem, 2.8vh, 1.7rem)}
+.tool{font-size:clamp(.95rem, 2.2vh, 1.3rem)}
 </style>
 
 <div class="wrap">
